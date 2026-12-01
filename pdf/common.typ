@@ -158,13 +158,13 @@
 
 // Достижения: название, результат кобальтом, дата и описание мелко.
 // extra-only: только достижения без страницы проекта.
-#let achievements-section(extra-only: false, title: "Hackathons and achievements") = {
+#let achievements-section(extra-only: false, title: "Hackathons and achievements", columns: 1) = {
   let shown = if extra-only {
     achievements.filter(a => not a.at("url", default: "").starts-with("/projects/"))
   } else { achievements }
   if shown.len() > 0 [
     #heading(title)
-    #for a in shown {
+    #grid(columns: (1fr,) * columns, column-gutter: 0.6cm, ..shown.map(a => {
       let url = a.at("url", default: none)
       let name = if url != none { link(full-url(url), text(fill: ink, a.title)) } else { a.title }
       block(below: 0.7em, breakable: false, {
@@ -173,6 +173,6 @@
         linebreak()
         text(size: 8.4pt, fill: muted)[#a.date#if a.at("description", default: none) != none [. #a.description]]
       })
-    }
+    }))
   ]
 }

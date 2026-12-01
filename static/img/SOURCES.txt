@@ -5,3 +5,13 @@ hack-rlt.png — обложка Университета Росэлторг, uni
 hack-cosmo.png — знак КосмоХакатона, космохакатон.рф/assets/logo-mark.png, дополнен полями до квадрата.
 hack-neftekod.svg — логотип «Газпром нефти» (организатор «Нефтекода»), www.gazprom-neft.ru, обрезан до знака и названия.
 hack-tender.svg — логотип Tender Hack из шапки tenderhack.ru.
+
+nedovost-team.jpg и guap-final.jpg — Денис Кузнецов, ГУАП. Альбом форума «Время IT», папка 18.10.2026, кадры 2205 и 2226: https://octs.guap.ru/s/RgeBAGA8dzyNj9e
+alfa-team.jpg — портреты Александра, Алисы и Максима из материалов команды «Моя дикая Кассандра»: https://github.com/fafakaj/alpha_hack/tree/main/итоговая%20презентация/assets/team
+alfa-dashboard.jpg — экран кабинета предпринимателя: https://github.com/fafakaj/alpha_hack/blob/main/docs/screenshots/client-dashboard.jpg
+openjiuwen-results.jpg — слайд с результатами петербургской площадки из публикации команды: https://t.me/nedovostorg/19
+tilion.jpg — экран проекта Tilion в день хакатона: https://t.me/nedovostorg/17
+spaceapps-certificate.jpg — именной сертификат участника NASA Space Apps Challenge 2026 из архива Александра Лесницкого.
+ostrovok-planner.jpg — скриншот проекта команды «Моя дикая Кассандра», docs/screenshots/web/03_destinations.jpg в репозитории организатора; демонстрация: https://drive.google.com/file/d/1WkE3do7kPpjfONxmi6YgDGl1mxVatSTx/view
+ostrovok-event.jpg — иллюстрация к объявлению итогов О! Хакатона от Ostrovok Tech: https://t.me/ostrovok_tech/268
+Файлы с суффиксом -thumb.jpg — уменьшенные копии для карточек.

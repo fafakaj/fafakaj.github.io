@@ -19,7 +19,7 @@
     {% endfor %}
 
     {% if p.images %}
-    <h2 class="ctitle">Screenshots</h2>
+    <h2 class="ctitle">{{ p.gallery_title or "Screenshots" }}</h2>
     {% for img in p.images %}
     <figure class="shot">
       <img src="{{ root }}{{ img.src }}" alt="{{ img.caption or p.title }}" loading="lazy">

@@ -15,7 +15,7 @@ person:
   about: >-
     Second-year student at ITMO University, AI Engineering track.
     I write Python and work with data and machine learning models.
-    Five team hackathons in 2026, three of them finals.
+    After the Pochtatech final, I joined the hackathon team nedovost.org.
 
 contacts:
   - label: Telegram
@@ -67,6 +67,118 @@ skills:
 #   images     — список {src: static/img/<файл>, caption}
 #   resume     — true: проект попадает в короткое резюме
 projects:
+  - slug: alfa-vovremya
+    title: Alfa Vovremya — small business lending
+    year: 2026
+    kind: Hackathon
+    event: Alfa Future Hackathon, November 28–29, 2026, 1st place
+    summary: A small business owner can see when cash will run short, compare loan terms and track an application through the bank.
+    stack: [React, TypeScript, .NET, PostgreSQL]
+    links:
+      - label: GitHub
+        url: https://github.com/fafakaj/alpha_hack
+    task: Help small businesses apply for credit and understand the bank's decision.
+    solution: Our prototype gives the business owner, loan agent and bank separate views of the same application. I worked on machine learning. The product combines credit scoring with a cash flow forecast.
+    result: Our team, Moya Dikaya Kassandra, won 1st place in the small business lending track.
+    thumb: static/img/alfa-team-thumb.jpg
+    gallery_title: Team and prototype
+    images:
+      - src: static/img/alfa-team.jpg
+        caption: Alexander, Alisa and Maksim. Team portraits from the Alfa Vovremya presentation.
+      - src: static/img/alfa-dashboard.jpg
+        caption: The business owner's dashboard in the lending prototype.
+    resume: true
+
+  - slug: openjiuwen
+    title: A coding agent with a fixed token budget
+    year: 2026
+    kind: Hackathon
+    event: openJiuwen Challenge, ITMO, November 2026, 2nd place in Saint Petersburg
+    summary: Our agent solves familiar tasks in Python and reserves its model calls for problems that need them.
+    stack: [Python, openJiuwen, Qwen, Docker]
+    links:
+      - label: Challenge
+        url: https://techarena2026.ru/open-jiuwen-challenge
+      - label: Team results
+        url: https://t.me/nedovostorg/19
+    task: Solve as many tasks as possible within a shared token budget and time limit.
+    solution: The agent first runs Python solvers on known task types. For unfamiliar tasks it allocates a token allowance, asks a language model for a solution and checks the output before retrying.
+    result: Our team took 2nd place in the Saint Petersburg competition.
+    thumb: static/img/openjiuwen-results-thumb.jpg
+    gallery_title: Challenge results
+    images:
+      - src: static/img/openjiuwen-results.jpg
+        caption: The Saint Petersburg results slide, shared by nedovost.org.
+    resume: true
+
+  - slug: tilion
+    title: Tilion — lunar landing site navigator
+    year: 2026
+    kind: Hackathon
+    event: NASA Space Apps Challenge, November 14–15, 2026, participant
+    summary: Tilion compares sunlight and Earth visibility at potential landing sites near the Moon's south pole.
+    stack: [Python, SPICE, React, Three.js, MapLibre]
+    links:
+      - label: Live navigator
+        url: https://tilion.nedovost.org
+    task: When a lunar landing date changes, help a mission planner choose another date or site.
+    solution: Tilion combines NASA terrain data with the positions of the Sun and Earth. A planner can move the date, inspect the local horizon and compare the time until sunset across sites.
+    result: We submitted a working navigator to the Lunar Landing Site Navigator challenge.
+    thumb: static/img/tilion-thumb.jpg
+    gallery_title: Navigator and certificate
+    images:
+      - src: static/img/tilion.jpg
+        caption: Tilion's lunar landing site view, shared by the team during Space Apps.
+      - src: static/img/spaceapps-certificate.jpg
+        caption: My Galactic Problem Solver participation certificate for NASA Space Apps 2026.
+    resume: true
+
+  - slug: ostrovok
+    title: A trip from one message
+    year: 2026
+    kind: Hackathon
+    event: Ostrovok O! Hackathon, October 23–30, 2026, participant
+    summary: A travel agent turns a request such as “a warm beach in November” into a trip with transport, a hotel and transfers.
+    stack: [Python, FastAPI, React, Vite]
+    links:
+      - label: Demo video
+        url: https://drive.google.com/file/d/1WkE3do7kPpjfONxmi6YgDGl1mxVatSTx/view
+    task: Plan a trip from one message while respecting the travellers' dates, preferences and budget.
+    solution: Our agent extracts the constraints, compares destinations and checks connections. Travellers can change their plans before going through a simulated checkout.
+    result: We entered the One Request track with a working prototype that uses synthetic travel data.
+    thumb: static/img/ostrovok-planner-thumb.jpg
+    gallery_title: Prototype and event
+    images:
+      - src: static/img/ostrovok-planner.jpg
+        caption: Destination suggestions in our travel planning prototype.
+      - src: static/img/ostrovok-event.jpg
+        caption: Ostrovok Tech's results announcement for the online hackathon.
+    resume: true
+
+  - slug: valaroma
+    title: Valaróma — browser karaoke
+    year: 2026
+    kind: Hackathon
+    event: Vremya IT Hackathon at SUAI, October 17–18, 2026, 1st place
+    summary: A karaoke game scores pitch and rhythm separately and shows the singer where a note went wrong.
+    stack: [TypeScript, React, Web Audio, FastAPI, PostgreSQL]
+    links:
+      - label: Play Valaróma
+        url: https://valaroma.nedovost.org
+      - label: Team case study
+        url: https://nedovost.org/projects/valaroma
+    task: Build a karaoke game for friends that can distinguish a missed note from a late entrance.
+    solution: The player sings into a microphone. The game compares the recording with the reference melody and marks pitch and timing errors by syllable.
+    result: With nedovost.org, I won 1st place at SUAI's Vremya IT Hackathon.
+    thumb: static/img/guap-final-thumb.jpg
+    gallery_title: Photos from the final
+    images:
+      - src: static/img/nedovost-team.jpg
+        caption: Nedovost.org receiving the first-place diploma. Photo by Denis Kuznetsov, SUAI.
+      - src: static/img/guap-final.jpg
+        caption: Participants at the end of the SUAI hackathon on October 18. Photo by Denis Kuznetsov, SUAI.
+    resume: true
+
   - slug: post-digital-twin
     title: Digital twin of a Russian Post office
     year: 2026
@@ -91,7 +203,7 @@ projects:
     images:
       - src: static/img/pochta.jpg
         caption: Demo office plan with zones, equipment and inventory
-    resume: true
+    resume: false
 
   - slug: rlt-suppliers
     title: Supplier matching for public procurement
@@ -119,7 +231,7 @@ projects:
     images:
       - src: static/img/rlt.jpg
         caption: Supplier card with role, procurement history and product match
-    resume: true
+    resume: false
 
   - slug: floodvalue
     title: FloodValue — flood maps from radar imagery
@@ -147,7 +259,7 @@ projects:
     images:
       - src: static/img/kosmo.jpg
         caption: Interface with observations on the world map
-    resume: true
+    resume: false
 
   - slug: neftekod
     title: Recommendations for a hydrotreating unit operator
@@ -170,7 +282,7 @@ projects:
     result: >-
       The recommendation comes as a card with the seven blocks from the brief and as
       JSON. Runs are deterministic, and the project has 346 tests.
-    resume: true
+    resume: false
 
   - slug: tender-hack
     title: Marketplace price aggregator
@@ -194,13 +306,53 @@ projects:
       Similar products are matched with rubert-tiny2 embeddings.
     result: >-
       A working prototype with a React interface that runs in Docker.
-    resume: true
+    resume: false
 
 # Хакатоны и достижения: временная шкала на главной, сверху — самое новое.
 # Поля: date, title, result, description, url (необязательно).
 # final: true — результат выделяется цветом. logo — картинка в static/img/
 # (источники — static/img/SOURCES.txt); без logo рисуется плашка с текстом logo_text.
 achievements:
+  - date: Nov 2026
+    title: Alfa Future Hackathon
+    logo_text: Alfa
+    result: 1st place
+    final: true
+    description: Alfa Vovremya, a lending dashboard for small businesses.
+    url: /projects/alfa-vovremya/
+  - date: Nov 2026
+    title: openJiuwen Challenge at ITMO
+    logo: static/img/itmo-logo.png
+    result: 2nd place, Saint Petersburg
+    final: true
+    description: A coding agent that plans its model calls around a token budget.
+    url: /projects/openjiuwen/
+  - date: Nov 2026
+    title: NASA Space Apps Challenge
+    logo_text: NASA
+    result: Participant
+    description: Tilion, a navigator for lunar landing sites.
+    url: /projects/tilion/
+  - date: Oct 2026
+    title: Ostrovok O! Hackathon
+    logo_text: O!
+    result: Participant
+    description: A travel planning agent for the One Request track.
+    url: /projects/ostrovok/
+  - date: Oct 2026
+    title: Vremya IT Hackathon at SUAI
+    logo_text: SUAI
+    result: 1st place
+    final: true
+    description: Valaróma, a karaoke game that scores melody and rhythm.
+    url: /projects/valaroma/
+  - date: Oct 2026
+    title: Joined nedovost.org
+    logo_text: n.
+    description: After the Pochtatech final, I joined nedovost.org. We built Valaróma together and later worked on Tilion for NASA Space Apps.
+    url: https://nedovost.org
+    photo: static/img/nedovost-team.jpg
+    caption: Our team at the SUAI awards ceremony. Photo by Denis Kuznetsov, SUAI.
   - date: Sep – Oct 2026
     title: Pochtatech Hackathon
     logo: static/img/hack-pochtatech.png

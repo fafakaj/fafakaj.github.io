@@ -6,7 +6,7 @@
 #header()
 #about()
 #education()
-#achievements-section()
+#achievements-section(columns: 2)
 #skills()
 #v(1fr)
 #dots()
@@ -37,10 +37,14 @@
       }
       let images = p.at("images", default: none)
       if images != none and images.len() > 0 [
-        == Screenshots
+        == #p.at("gallery_title", default: "Screenshots")
         #for img in images {
           figure(
-            box(stroke: 0.5pt + line-col, radius: 3pt, clip: true, image("/" + img.src, width: 100%)),
+            if images.len() > 1 {
+              image("/" + img.src, width: 100%, height: 4.8cm, fit: "contain")
+            } else {
+              box(stroke: 0.5pt + line-col, radius: 3pt, clip: true, image("/" + img.src, width: 100%))
+            },
             caption: text(size: 8.5pt, fill: muted, img.at("caption", default: "")),
             supplement: none,
             numbering: none,
