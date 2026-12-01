@@ -84,7 +84,7 @@ projects:
     gallery_title: Team and prototype
     images:
       - src: static/img/alfa-team.jpg
-        caption: Alexander, Alisa and Maksim. Team portraits from the Alfa Vovremya presentation.
+        caption: Our team at the Alfa Future awards ceremony with the first-place prize for the small business track.
       - src: static/img/alfa-dashboard.jpg
         caption: The business owner's dashboard in the lending prototype.
     resume: true
@@ -97,6 +97,8 @@ projects:
     summary: Our agent solves familiar tasks in Python and reserves its model calls for problems that need them.
     stack: [Python, openJiuwen, Qwen, Docker]
     links:
+      - label: GitHub (private)
+        url: https://github.com/IR630/openjiuwen_hack
       - label: Challenge
         url: https://techarena2026.ru/open-jiuwen-challenge
       - label: Team results
@@ -119,6 +121,8 @@ projects:
     summary: Tilion compares sunlight and Earth visibility at potential landing sites near the Moon's south pole.
     stack: [Python, SPICE, React, Three.js, MapLibre]
     links:
+      - label: GitHub
+        url: https://github.com/M1hairu/nasa_hackathon
       - label: Live navigator
         url: https://tilion.nedovost.org
     task: When a lunar landing date changes, help a mission planner choose another date or site.
@@ -128,7 +132,7 @@ projects:
     gallery_title: Navigator and certificate
     images:
       - src: static/img/tilion.jpg
-        caption: Tilion's lunar landing site view, shared by the team during Space Apps.
+        caption: Tilion compares alternative landing sites and dates in the mission planner.
       - src: static/img/spaceapps-certificate.jpg
         caption: My Galactic Problem Solver participation certificate for NASA Space Apps 2026.
     resume: true
@@ -141,6 +145,8 @@ projects:
     summary: A travel agent turns a request such as “a warm beach in November” into a trip with transport, a hotel and transfers.
     stack: [Python, FastAPI, React, Vite]
     links:
+      - label: GitHub (private)
+        url: https://github.com/ostrovok-hackathon-2026/moia-dikaia-kassandra
       - label: Demo video
         url: https://drive.google.com/file/d/1WkE3do7kPpjfONxmi6YgDGl1mxVatSTx/view
     task: Plan a trip from one message while respecting the travellers' dates, preferences and budget.
@@ -163,6 +169,8 @@ projects:
     summary: A karaoke game scores pitch and rhythm separately and shows the singer where a note went wrong.
     stack: [TypeScript, React, Web Audio, FastAPI, PostgreSQL]
     links:
+      - label: GitHub
+        url: https://github.com/Ivana-banana/Valaroma
       - label: Play Valaróma
         url: https://valaroma.nedovost.org
       - label: Team case study
@@ -170,9 +178,11 @@ projects:
     task: Build a karaoke game for friends that can distinguish a missed note from a late entrance.
     solution: The player sings into a microphone. The game compares the recording with the reference melody and marks pitch and timing errors by syllable.
     result: With nedovost.org, I won 1st place at SUAI's Vremya IT Hackathon.
-    thumb: static/img/guap-final-thumb.jpg
-    gallery_title: Hackathon final
+    thumb: static/img/valaroma-result-thumb.jpg
+    gallery_title: Game and hackathon final
     images:
+      - src: static/img/valaroma-result.jpg
+        caption: Valaróma scores melody and rhythm separately and plots the sung notes against the reference.
       - src: static/img/guap-final.jpg
         caption: Participants at the end of the SUAI hackathon on October 18. Photo by Denis Kuznetsov, SUAI.
     resume: true
@@ -186,6 +196,9 @@ projects:
       A 2D and 3D web editor for a post office floor plan: equipment inventory,
       automatic checks and explainable layout recommendations.
     stack: [TypeScript, React, Konva, Three.js, Fastify, Zod, Vitest, Playwright, Docker]
+    links:
+      - label: GitHub
+        url: https://github.com/Chichetin/tsifrovoy-dvoynik-otdeleniya-pochty-rossii
     task: >-
       Build a digital twin of a post office: a floor plan with zones and
       equipment that supports an inventory check, finds violations
@@ -212,6 +225,9 @@ projects:
       The service finds suppliers, manufacturers and distributors for a customer's
       purchase and explains each recommendation with the source of every fact.
     stack: [Python, FastAPI, DuckDB, LightGBM, BM25, sentence-transformers, PostgreSQL, React, Docker]
+    links:
+      - label: GitHub
+        url: https://github.com/Chichetin/rlt-hackathonchik
     task: >-
       For the Saint Petersburg public procurement system and its e-shop, find
       suppliers for a customer's need: both companies with public procurement
@@ -240,6 +256,9 @@ projects:
       A model builds a probabilistic water map from Sentinel-1 radar images,
       estimates expected damage to assets and plans extra imaging within a budget.
     stack: [Python, PyTorch, U-Net, scikit-learn, rasterio, FastAPI, React, MapLibre]
+    links:
+      - label: GitHub
+        url: https://github.com/Chichetin/kosmo-moskva_umstvenno_ustalye_34
     task: >-
       Help an infrastructure operator during a flood: find where the water is,
       estimate the expected damage to assets and choose which extra satellite
@@ -268,6 +287,9 @@ projects:
       A multi-agent system uses unit data to forecast diesel fuel quality and gives
       the operator a verified recommendation or a reasoned refusal.
     stack: [Python, pandas, NumPy, pytest]
+    links:
+      - label: GitHub
+        url: https://github.com/Ivana-banana/Neftekod-2.0
     task: >-
       Use unit telemetry and lab analyses to estimate the quality of commercial
       diesel fuel (sulfur, T95, cetane number, density) and suggest a safe
@@ -280,6 +302,11 @@ projects:
     result: >-
       The recommendation comes as a card with the seven blocks from the brief and as
       JSON. Runs are deterministic, and the project has 346 tests.
+    thumb: static/img/neftekod-cases-thumb.jpg
+    gallery_title: Scenario results
+    images:
+      - src: static/img/neftekod-cases.jpg
+        caption: Results from four test runs. The system holds the current settings, rejects stale data or recommends a blend adjustment.
     resume: false
 
   - slug: tender-hack
@@ -304,6 +331,10 @@ projects:
       Similar products are matched with rubert-tiny2 embeddings.
     result: >-
       A working prototype with a React interface that runs in Docker.
+    thumb: static/img/tender-search-thumb.jpg
+    images:
+      - src: static/img/tender-search.jpg
+        caption: Product search in the Tender Hack app with the delivery region set to Moscow.
     resume: false
 
 # Хакатоны и достижения: временная шкала на главной, сверху — самое новое.

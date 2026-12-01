@@ -7,10 +7,13 @@ hack-neftekod.svg — логотип «Газпром нефти» (органи
 hack-tender.svg — логотип Tender Hack из шапки tenderhack.ru.
 
 guap-final.jpg — Денис Кузнецов, ГУАП. Альбом форума «Время IT», папка 18.10.2026, кадр 2226: https://octs.guap.ru/s/RgeBAGA8dzyNj9e
-alfa-team.jpg — портреты Александра, Алисы и Максима из материалов команды «Моя дикая Кассандра»: https://github.com/fafakaj/alpha_hack/tree/main/итоговая%20презентация/assets/team
+alfa-team.jpg — фотография с награждения на «Альфа-Будущее Хакатоне», предоставлена Александром Лесницким.
 alfa-dashboard.jpg — экран кабинета предпринимателя: https://github.com/fafakaj/alpha_hack/blob/main/docs/screenshots/client-dashboard.jpg
 openjiuwen-results.jpg — слайд с результатами петербургской площадки из публикации команды: https://t.me/nedovostorg/19
-tilion.jpg — экран проекта Tilion в день хакатона: https://t.me/nedovostorg/17
+tilion.jpg — сравнение вариантов посадки из демонстрации Tilion: https://github.com/M1hairu/nasa_hackathon/blob/main/web/public/demo/c15.jpg
+valaroma-result.jpg — экран результата караоке, опубликованный командой: https://github.com/Ivana-banana/Valaroma/blob/main/docs/img/result.png
+tender-search.jpg — экран поиска из локально запущенного приложения: https://github.com/IR630/tender_hack/tree/main/frontend
+neftekod-cases.jpg — таблица результатов четырёх сценариев в публичном отчёте команды: https://github.com/Ivana-banana/Neftekod-2.0#результаты
 spaceapps-certificate.jpg — именной сертификат участника NASA Space Apps Challenge 2026 из архива Александра Лесницкого.
 ostrovok-planner.jpg — скриншот проекта команды «Моя дикая Кассандра», docs/screenshots/web/03_destinations.jpg в репозитории организатора; демонстрация: https://drive.google.com/file/d/1WkE3do7kPpjfONxmi6YgDGl1mxVatSTx/view
 ostrovok-event.jpg — иллюстрация к объявлению итогов О! Хакатона от Ostrovok Tech: https://t.me/ostrovok_tech/268
