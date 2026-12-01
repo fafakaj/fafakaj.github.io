@@ -346,7 +346,6 @@ h1 {
 .case .links .btn { margin-right: 8px; }
 .case .ctitle { margin-top: 40px; font-size: 22px; }
 .shot { margin: 0 0 24px; }
-.entry .team-photo { max-width: 440px; margin: 12px 0 0; }
 .shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
 .shot figcaption { margin-top: 6px; color: var(--muted); font-size: 14px; }
 

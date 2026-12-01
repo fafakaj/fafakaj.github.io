@@ -21,12 +21,6 @@
           <h3>{% if t.url %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</h3>
           {% if t.result %}<span class="badge{% if t.final %} badge-final{% endif %}">{{ t.result }}</span>{% endif %}
           {% if t.description %}<p>{{ t.description }}</p>{% endif %}
-          {% if t.photo %}
-          <figure class="shot team-photo">
-            <img src="{{ root }}{{ t.photo }}" alt="{{ t.caption }}" loading="lazy">
-            <figcaption>{{ t.caption }}</figcaption>
-          </figure>
-          {% endif %}
         </div>
       </li>
       {% endfor %}

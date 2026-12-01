@@ -6,7 +6,7 @@ hack-cosmo.png — знак КосмоХакатона, космохакатон
 hack-neftekod.svg — логотип «Газпром нефти» (организатор «Нефтекода»), www.gazprom-neft.ru, обрезан до знака и названия.
 hack-tender.svg — логотип Tender Hack из шапки tenderhack.ru.
 
-nedovost-team.jpg и guap-final.jpg — Денис Кузнецов, ГУАП. Альбом форума «Время IT», папка 18.10.2026, кадры 2205 и 2226: https://octs.guap.ru/s/RgeBAGA8dzyNj9e
+guap-final.jpg — Денис Кузнецов, ГУАП. Альбом форума «Время IT», папка 18.10.2026, кадр 2226: https://octs.guap.ru/s/RgeBAGA8dzyNj9e
 alfa-team.jpg — портреты Александра, Алисы и Максима из материалов команды «Моя дикая Кассандра»: https://github.com/fafakaj/alpha_hack/tree/main/итоговая%20презентация/assets/team
 alfa-dashboard.jpg — экран кабинета предпринимателя: https://github.com/fafakaj/alpha_hack/blob/main/docs/screenshots/client-dashboard.jpg
 openjiuwen-results.jpg — слайд с результатами петербургской площадки из публикации команды: https://t.me/nedovostorg/19
@@ -14,4 +14,10 @@ tilion.jpg — экран проекта Tilion в день хакатона: ht
 spaceapps-certificate.jpg — именной сертификат участника NASA Space Apps Challenge 2026 из архива Александра Лесницкого.
 ostrovok-planner.jpg — скриншот проекта команды «Моя дикая Кассандра», docs/screenshots/web/03_destinations.jpg в репозитории организатора; демонстрация: https://drive.google.com/file/d/1WkE3do7kPpjfONxmi6YgDGl1mxVatSTx/view
 ostrovok-event.jpg — иллюстрация к объявлению итогов О! Хакатона от Ostrovok Tech: https://t.me/ostrovok_tech/268
+hack-alfa.png — обложка «Альфа-Будущее Хакатона» из официального анонса: https://t.me/alfafuture/2980
+hack-openjiuwen.png — знак из логотипа openJiuwen Challenge 2026 на странице соревнования: https://techarena2026.ru/open-jiuwen-challenge (https://static.tildacdn.com/tild6239-3434-4461-a563-363134653637/Group_4.png).
+hack-space-apps.png — логотип NASA Space Apps Challenge с сайта мероприятия: https://assets.spaceappschallenge.org/media/images/Space_Apps_Logo_Color_and_White.width-440.jpegquality-60.png
+hack-ostrovok.png — уменьшенная обложка О! Хакатона 2026 из публикации организатора: https://t.me/ostrovok_tech/268
+hack-vremya-it.png — логотип форума «Время IT» с сайта ГУАП: https://guap.ru/Content/itforum/icon.png
+nedovost-mark.png — официальный знак команды: https://nedovost.org/icon.svg
 Файлы с суффиксом -thumb.jpg — уменьшенные копии для карточек.

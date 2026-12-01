@@ -171,10 +171,8 @@ projects:
     solution: The player sings into a microphone. The game compares the recording with the reference melody and marks pitch and timing errors by syllable.
     result: With nedovost.org, I won 1st place at SUAI's Vremya IT Hackathon.
     thumb: static/img/guap-final-thumb.jpg
-    gallery_title: Photos from the final
+    gallery_title: Hackathon final
     images:
-      - src: static/img/nedovost-team.jpg
-        caption: Nedovost.org receiving the first-place diploma. Photo by Denis Kuznetsov, SUAI.
       - src: static/img/guap-final.jpg
         caption: Participants at the end of the SUAI hackathon on October 18. Photo by Denis Kuznetsov, SUAI.
     resume: true
@@ -315,44 +313,42 @@ projects:
 achievements:
   - date: Nov 2026
     title: Alfa Future Hackathon
-    logo_text: Alfa
+    logo: static/img/hack-alfa.png
     result: 1st place
     final: true
     description: Alfa Vovremya, a lending dashboard for small businesses.
     url: /projects/alfa-vovremya/
   - date: Nov 2026
     title: openJiuwen Challenge at ITMO
-    logo: static/img/itmo-logo.png
+    logo: static/img/hack-openjiuwen.png
     result: 2nd place, Saint Petersburg
     final: true
     description: A coding agent that plans its model calls around a token budget.
     url: /projects/openjiuwen/
   - date: Nov 2026
     title: NASA Space Apps Challenge
-    logo_text: NASA
+    logo: static/img/hack-space-apps.png
     result: Participant
     description: Tilion, a navigator for lunar landing sites.
     url: /projects/tilion/
   - date: Oct 2026
     title: Ostrovok O! Hackathon
-    logo_text: O!
+    logo: static/img/hack-ostrovok.png
     result: Participant
     description: A travel planning agent for the One Request track.
     url: /projects/ostrovok/
   - date: Oct 2026
     title: Vremya IT Hackathon at SUAI
-    logo_text: SUAI
+    logo: static/img/hack-vremya-it.png
     result: 1st place
     final: true
     description: Valaróma, a karaoke game that scores melody and rhythm.
     url: /projects/valaroma/
   - date: Oct 2026
     title: Joined nedovost.org
-    logo_text: n.
+    logo: static/img/nedovost-mark.png
     description: After the Pochtatech final, I joined nedovost.org. We built Valaróma together and later worked on Tilion for NASA Space Apps.
     url: https://nedovost.org
-    photo: static/img/nedovost-team.jpg
-    caption: Our team at the SUAI awards ceremony. Photo by Denis Kuznetsov, SUAI.
   - date: Sep – Oct 2026
     title: Pochtatech Hackathon
     logo: static/img/hack-pochtatech.png
