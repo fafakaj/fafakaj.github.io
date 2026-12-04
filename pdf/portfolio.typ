@@ -28,7 +28,7 @@
       v(0.2em)
       stack-line(p)
       if p.at("links", default: none) != none { linebreak(); links-line(p) }
-      for (key, heading) in (("task", "Task"), ("solution", "Solution"), ("result", "Result")) {
+      for (key, heading) in (("task", "Task"), ("solution", "How we built it"), ("result", "Result")) {
         let body = p.at(key, default: none)
         if body != none [
           == #heading

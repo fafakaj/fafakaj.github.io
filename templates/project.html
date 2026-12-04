@@ -9,9 +9,23 @@
     {% if p.event or p.year %}<p class="role">{{ p.event or p.year }}</p>{% endif %}
     <p class="lead">{{ p.summary }}</p>
     {% if p.stack %}<p class="chips">{% for i in p.stack %}<span class="chip">{{ i }}</span>{% endfor %}</p>{% endif %}
-    {% if p.links %}<p class="links">{% for l in p.links %}<a href="{{ l.url }}" class="btn">{{ l.label }}</a>{% endfor %}</p>{% endif %}
+    {% if p.links %}
+    <div class="project-links">
+      {% for l in p.links if l.url.startswith("https://github.com/") %}
+      <a href="{{ l.url }}" class="btn btn-primary repo-link">
+        <img src="{{ root }}static/icons/github.svg" alt="" width="22" height="22">
+        {{ "View private repository on GitHub" if "(private)" in l.label else "View source on GitHub" }}
+      </a>
+      {% endfor %}
+      {% for l in p.links if not l.url.startswith("https://github.com/") %}
+      {% if loop.first %}<ul class="project-resources">{% endif %}
+        <li><a href="{{ l.url }}">{{ l.label }}</a></li>
+      {% if loop.last %}</ul>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
 
-    {% for key, heading in [("task", "Task"), ("solution", "Solution"), ("result", "Result")] %}
+    {% for key, heading in [("task", "Task"), ("solution", "How we built it"), ("result", "Result")] %}
     {% if p[key] %}
     <h2 class="ctitle">{{ heading }}</h2>
     {% for para in p[key].split("\n\n") %}<p>{{ para }}</p>{% endfor %}

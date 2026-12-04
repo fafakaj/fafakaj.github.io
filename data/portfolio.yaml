@@ -77,8 +77,14 @@ projects:
     links:
       - label: GitHub
         url: https://github.com/fafakaj/alpha_hack
-    task: Help small businesses apply for credit and understand the bank's decision.
-    solution: Our prototype gives the business owner, loan agent and bank separate views of the same application. I worked on machine learning. The product combines credit scoring with a cash flow forecast.
+    task: >-
+      A business can run short of cash before its customers pay. We wanted the owner to see when that might happen, compare borrowing options and follow a loan application from the first estimate to the bank's decision. A loan agent also needed a way to prepare the paperwork while leaving the owner in control of what went to the bank.
+    solution: |-
+      We built three workspaces around one application. The agent requests access and prepares a draft. The owner can send it back for corrections or confirm it. The bank sees which version the owner approved, who submitted it and how the application reached its current stage.
+
+      I worked on the machine learning behind the credit decision. Our scorecard groups borrower characteristics into risk bands and combines them with logistic regression to estimate the probability of default. The lending rules then check whether the business can cover its payments. We keep those rules separate so the bank can change a threshold without retraining the scorecard.
+
+      We tested the scorecard on synthetic applications from a later period than the training data and checked the same method on historical US small business loans. In the demo, a café owner can also see a projected cash shortfall and explore an overdraft before submitting a request.
     result: Our team, Moya Dikaya Kassandra, won 1st place in the small business lending track.
     thumb: static/img/alfa-team-thumb.jpg
     gallery_title: Team and prototype
@@ -103,8 +109,12 @@ projects:
         url: https://techarena2026.ru/open-jiuwen-challenge
       - label: Team results
         url: https://t.me/nedovostorg/19
-    task: Solve as many tasks as possible within a shared token budget and time limit.
-    solution: The agent first runs Python solvers on known task types. For unfamiliar tasks it allocates a token allowance, asks a language model for a solution and checks the output before retrying.
+    task: >-
+      The agent had 50 minutes and one token budget for the whole batch. A second attempt at a hard problem could use up the tokens needed for several easier ones. We needed a way to decide when to call the model and when to stop.
+    solution: |-
+      We ran Python solvers first on tasks with a known structure. Those answers cost no model tokens. For the remaining tasks, the agent reserved part of the shared budget before each call and prioritised attempts by expected points per token.
+
+      For a coding task the model could inspect files and propose an edit. The agent ran the available tests and rolled back edits that failed its checks. It saved completed answers immediately, then spent the remaining budget on retries.
     result: Our team took 2nd place in the Saint Petersburg competition.
     thumb: static/img/openjiuwen-results-thumb.jpg
     gallery_title: Challenge results
@@ -125,8 +135,12 @@ projects:
         url: https://github.com/M1hairu/nasa_hackathon
       - label: Live navigator
         url: https://tilion.nedovost.org
-    task: When a lunar landing date changes, help a mission planner choose another date or site.
-    solution: Tilion combines NASA terrain data with the positions of the Sun and Earth. A planner can move the date, inspect the local horizon and compare the time until sunset across sites.
+    task: >-
+      Near the Moon's south pole, a ridge can block sunlight or the line of sight to Earth. If a launch slips, a mission planner needs to know whether the original landing site still offers enough daylight and when communication is possible.
+    solution: |-
+      We used NASA's LOLA elevation data to reconstruct the horizon around each candidate site. For a selected date, we used SPICE to calculate where the Sun and Earth would appear in the sky. Comparing their elevations with the local horizon gives the daylight and Earth-visibility windows.
+
+      We put the map, horizon profile and time controls in one view. Moving the landing date updates the time until sunset and lets the planner compare alternative sites without repeating the calculations by hand.
     result: We submitted a working navigator to the Lunar Landing Site Navigator challenge.
     thumb: static/img/tilion-thumb.jpg
     gallery_title: Navigator and certificate
@@ -149,8 +163,12 @@ projects:
         url: https://github.com/ostrovok-hackathon-2026/moia-dikaia-kassandra
       - label: Demo video
         url: https://drive.google.com/file/d/1WkE3do7kPpjfONxmi6YgDGl1mxVatSTx/view
-    task: Plan a trip from one message while respecting the travellers' dates, preferences and budget.
-    solution: Our agent extracts the constraints, compares destinations and checks connections. Travellers can change their plans before going through a simulated checkout.
+    task: >-
+      A family might ask for a warm beach in November and give one budget for the whole trip. The challenge was to turn that message into an itinerary where the dates, prices and transfers fit together, even after the family changes its plans.
+    solution: |-
+      We used a language model to extract dates, budget, party size and preferences into a structured trip request. A rule-based parser handles common requests when the model is unavailable. Python then compares options from the demo catalogue and calculates prices from the selected transport, hotel and transfers.
+
+      The web app shows destinations side by side, then lets the traveller inspect the itinerary, revise the request and check connections before checkout. We used synthetic travel data and simulated payment so the entire booking flow could be tried in the demo.
     result: We entered the One Request track with a working prototype that uses synthetic travel data.
     thumb: static/img/ostrovok-planner-thumb.jpg
     gallery_title: Prototype and event
@@ -175,8 +193,12 @@ projects:
         url: https://valaroma.nedovost.org
       - label: Team case study
         url: https://nedovost.org/projects/valaroma
-    task: Build a karaoke game for friends that can distinguish a missed note from a late entrance.
-    solution: The player sings into a microphone. The game compares the recording with the reference melody and marks pitch and timing errors by syllable.
+    task: >-
+      A singer can hit the right note a beat late, or sing on time in the wrong key. One overall karaoke score hides that difference. We wanted a player to hear a phrase, sing it and know exactly what to practise on the next attempt.
+    solution: |-
+      The browser plays a reference phrase and records the player through the microphone. We compare the pitch of the sung notes with the reference melody, then check when each note starts against the expected rhythm. The player gets a separate score for each.
+
+      On the results screen we plot the performance against the reference and tie timing errors to individual syllables. To test the scoring, we used synthetic recordings with known errors, such as a late entrance or a phrase shifted up in pitch.
     result: With nedovost.org, I won 1st place at SUAI's Vremya IT Hackathon.
     thumb: static/img/valaroma-result-thumb.jpg
     gallery_title: Game and hackathon final
@@ -204,9 +226,9 @@ projects:
       equipment that supports an inventory check, finds violations
       and gives recommendations on the layout.
     solution: |-
-      An editor for a synthetic office plan with an equipment library, zones and partitions. The inventory, the 3D view and the recommendations all use one plan model. Code calculates geometry and areas, and an LLM assistant (Qwen, DeepSeek) explains the results. Without an API key, the assistant works on rules alone.
+      We made the floor plan the shared model for the 2D editor, the 3D view and the equipment inventory. Moving a partition or an item changes that model, so the checks and the equipment list use the same layout the operator sees. Users can extend the equipment catalogue and save a plan to reopen later.
 
-      Users can extend the equipment catalog directly in the editor. Plans are saved to a file and can be opened again.
+      The geometry code calculates areas and checks the layout. Qwen or DeepSeek can explain a finding in plain language. The rule checks also run on their own. Our demo includes the original and revised plans so a reviewer can repeat the change and see its effect.
     result: >-
       Hackathon final, 5th place. The service runs in Yandex Cloud, and the
       check scenario is covered by Playwright browser tests.
@@ -232,12 +254,10 @@ projects:
       For the Saint Petersburg public procurement system and its e-shop, find
       suppliers for a customer's need: both companies with public procurement
       experience and new companies from open sources.
-    solution: >-
-      Search over lot history (BM25 and embeddings) with LightGBM ranking.
-      Results come in two blocks: "With procurement experience" and "New from
-      open sources". Company cards are enriched from open registries: the Federal
-      Tax Service, the SME registry, GISP and the registry of unreliable suppliers.
-      Every fact has a source and a date.
+    solution: |-
+      We searched past procurement lots in two ways. BM25 finds matching terms in the buyer's request, while embeddings find similar descriptions that use different words. LightGBM ranks the resulting candidates.
+
+      The buyer sees experienced suppliers separately from companies discovered through open sources. Each company card links the recommendation to dated evidence from sources such as the SME and industrial product registries. A buyer can inspect why a firm matched before adding it to a shortlist.
     result: >-
       Hackathon final, 5th place. On 604,452 lots from 2024–2025, the lot winner
       is in the top 10 results in 55.7% of cases (dev set).
@@ -263,12 +283,10 @@ projects:
       Help an infrastructure operator during a flood: find where the water is,
       estimate the expected damage to assets and choose which extra satellite
       images to order with a limited budget.
-    solution: >-
-      A compact U-Net (an ensemble of 5 models) segments water on Sentinel-1
-      images from the open Sen1Floods11 dataset. Probabilities are calibrated
-      with Platt scaling. The water map gives the expected damage for 10 assets,
-      and three strategies choose extra imaging within the budget. The result
-      is shown on an interactive map.
+    solution: |-
+      We trained five compact U-Net models on Sentinel-1 radar imagery from Sen1Floods11 and combined their water predictions. We calibrated the probabilities on validation data using Platt scaling. This gave us both a flood mask and a map of where the prediction was uncertain.
+
+      We used the water probabilities to estimate expected damage for ten assets. In the map, an operator can inspect an asset, compare three ways of spending the imaging budget and see which areas each strategy would cover.
     result: >-
       Hackathon final, 3rd place. On a held-out test set, the model reaches
       IoU 0.725 against 0.677 for a threshold baseline.
@@ -294,11 +312,10 @@ projects:
       Use unit telemetry and lab analyses to estimate the quality of commercial
       diesel fuel (sulfur, T95, cetane number, density) and suggest a safe
       control action to the operator.
-    solution: >-
-      Four deterministic agents without an LLM: quality, reliability, optimization
-      and an orchestrator that re-checks every recommendation against independent
-      sources. The sulfur forecast is validated with a backtest on history. When
-      data is missing, the system refuses and explains why.
+    solution: |-
+      We reconstructed what the operator could have known at a given moment from telemetry and lab results. One Python module forecasts fuel quality and another checks the reliability of the readings. We tested the sulfur forecast against later observations in historical data.
+
+      A third module compares possible adjustments. A fourth rechecks the proposal against the operating limits before producing the operator's recommendation card. In our stale-data scenario it explains why it cannot recommend a change. With sufficiently recent measurements it can propose a specific blend adjustment.
     result: >-
       The recommendation comes as a card with the seven blocks from the brief and as
       JSON. Runs are deterministic, and the project has 346 tests.
@@ -324,11 +341,10 @@ projects:
     task: >-
       Quickly collect current product prices from several marketplaces
       and open sources to justify a purchase price.
-    solution: >-
-      FastAPI queries the sources in parallel: Wildberries, Ozon, Yandex Market
-      and a fourth source through the SearXNG metasearch engine. Protected sites
-      are opened with a Playwright browser, and results are cached in Redis.
-      Similar products are matched with rubert-tiny2 embeddings.
+    solution: |-
+      We built a single search form for the product and delivery region. FastAPI sends the query to Wildberries, Ozon and Yandex Market in parallel. SearXNG supplies a fourth set of offers from the wider web. Redis caches results for repeated requests.
+
+      We use rubert-tiny2 embeddings to match similar product descriptions. The React interface groups offers by source and updates as results arrive. It also shows the minimum, median and maximum prices so the buyer can inspect the spread before choosing a reference price.
     result: >-
       A working prototype with a React interface that runs in Docker.
     thumb: static/img/tender-search-thumb.jpg

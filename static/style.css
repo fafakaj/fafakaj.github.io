@@ -342,8 +342,12 @@ h1 {
 .case h1 { font-size: 36px; }
 .lead { margin: 18px 0; color: var(--ink); font-size: 19px; }
 .case p { margin: 0 0 1em; font-size: 17px; }
-.case .chips, .case .links { margin-bottom: 8px; }
-.case .links .btn { margin-right: 8px; }
+.case .chips { margin-bottom: 8px; }
+.project-links { display: grid; justify-items: start; gap: 12px; margin: 18px 0 28px; }
+.repo-link { min-height: 46px; border-radius: 9px; font-weight: 600; }
+.repo-link img { filter: brightness(0) invert(1); }
+.project-resources { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+.project-resources a { text-decoration: underline; text-underline-offset: 3px; }
 .case .ctitle { margin-top: 40px; font-size: 22px; }
 .shot { margin: 0 0 24px; }
 .shot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }

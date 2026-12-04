@@ -9,6 +9,20 @@
     </div>
   </section>
 
+  {% if skills %}
+  <section aria-labelledby="s-title">
+    <h2 class="ctitle" id="s-title">Tech stack</h2>
+    <dl class="skills">
+      {% for s in skills %}
+      <div class="skill">
+        <dt>{{ s.group }}</dt>
+        <dd>{% for i in s["items"] %}<span class="chip">{{ i }}</span>{% endfor %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
   {% if timeline %}
   <section aria-labelledby="t-title">
     <h2 class="ctitle" id="t-title">Timeline</h2>
