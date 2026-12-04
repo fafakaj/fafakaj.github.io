@@ -5,13 +5,13 @@
 site_url: https://fafakaj.github.io/
 
 person:
-  name: Alexander Lesnitsky
-  full_name: Alexander Lesnitsky
+  name: Aleksandr Lesnitsky
+  full_name: Aleksandr Lesnitsky
   role: 2nd-year student, AI Engineering track
   # Подпись под именем на главной странице сайта.
   title: ML/DS Engineer
   # Круглое фото в шапке: положите файл в static/img/ и укажите путь. Пусто — без фото.
-  photo: static/img/avatar.jpg
+  photo: static/img/aleksandr-alfa.webp
   about: >-
     Second-year student at ITMO University, AI Engineering track.
     I write Python and work with data and machine learning models.

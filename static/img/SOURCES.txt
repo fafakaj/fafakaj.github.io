@@ -1,5 +1,6 @@
 itmo-logo.png — логотип Университета ИТМО, Wikimedia Commons «Itmo small white rus.jpg» (public domain), обрезан в квадрат.
 avatar.jpg — аватар GitHub-профиля fafakaj.
+aleksandr-alfa.webp — портрет Александра из финальной презентации «Альфа Вовремя»: https://github.com/fafakaj/alpha_hack/blob/main/итоговая%20презентация/assets/team/aleksandr.webp
 hack-pochtatech.png — значок Почты России, www.pochta.ru/apple-touch-icon.png (хакатон Почтатеха).
 hack-rlt.png — обложка Университета Росэлторг, uni.roseltorg.ru/social-preview.png (RLT.Hack).
 hack-cosmo.png — знак КосмоХакатона, космохакатон.рф/assets/logo-mark.png, дополнен полями до квадрата.
