@@ -12,6 +12,8 @@ person:
   title: ML/DS Engineer
   # Круглое фото в шапке: положите файл в static/img/ и укажите путь. Пусто — без фото.
   photo: static/img/aleksandr-alfa.webp
+  resume_photo: pdf/aleksandr-portrait.jpg
+  resume_title: Machine Learning and Data Science Engineer
   about: >-
     Second-year student at ITMO University, AI Engineering track.
     I write Python and work with data and machine learning models.
@@ -73,6 +75,7 @@ projects:
     kind: Hackathon
     event: Alfa Future Hackathon, November 28–29, 2026, 1st place
     summary: A small business owner can see when cash will run short, compare loan terms and track an application through the bank.
+    resume_summary: Contributed to credit scoring for a small business lending prototype. The team tested the scorecard on later cohorts of synthetic applications and assessed the method on historical US loan data.
     stack: [React, TypeScript, .NET, PostgreSQL]
     links:
       - label: GitHub
@@ -101,6 +104,7 @@ projects:
     kind: Hackathon
     event: openJiuwen Challenge, ITMO, November 2026, 2nd place in Saint Petersburg
     summary: Our agent solves familiar tasks in Python and reserves its model calls for problems that need them.
+    resume_summary: Built a coding agent that allocates a fixed token budget across tasks, runs Python solvers on known problem types and tests model-generated edits.
     stack: [Python, openJiuwen, Qwen, Docker]
     links:
       - label: GitHub (private)
@@ -129,6 +133,7 @@ projects:
     kind: Hackathon
     event: NASA Space Apps Challenge, November 14–15, 2026, participant
     summary: Tilion compares sunlight and Earth visibility at potential landing sites near the Moon's south pole.
+    resume_summary: Combined NASA terrain data and SPICE calculations in a lunar landing site navigator that compares daylight and communication windows.
     stack: [Python, SPICE, React, Three.js, MapLibre]
     links:
       - label: GitHub
@@ -157,6 +162,7 @@ projects:
     kind: Hackathon
     event: Ostrovok O! Hackathon, October 23–30, 2026, participant
     summary: A travel agent turns a request such as “a warm beach in November” into a trip with transport, a hotel and transfers.
+    resume_summary: Built a travel planning prototype that extracts dates, budget and party size from a request, then checks transport and hotel options against those constraints.
     stack: [Python, FastAPI, React, Vite]
     links:
       - label: GitHub (private)
@@ -185,6 +191,7 @@ projects:
     kind: Hackathon
     event: Vremya IT Hackathon at SUAI, October 17–18, 2026, 1st place
     summary: A karaoke game scores pitch and rhythm separately and shows the singer where a note went wrong.
+    resume_summary: Built a browser karaoke application with nedovost.org. It compares recorded vocals with a reference melody and identifies pitch and timing errors by syllable.
     stack: [TypeScript, React, Web Audio, FastAPI, PostgreSQL]
     links:
       - label: GitHub

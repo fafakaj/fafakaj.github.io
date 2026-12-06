@@ -1,68 +1,78 @@
-// Резюме на одну страницу. Проекты: те, у кого resume: true (если таких нет — все).
-// Слева проекты, справа узкая колонка: образование, навыки, хакатоны.
+// Одностраничное резюме. У проектов с resume: true есть приоритет.
 #import "common.typ": *
 
 #show: setup.with(title: "Resume")
-
-#header()
-#about()
-#fade-rule()
-
-#let picked = projects.filter(p => p.at("resume", default: false) == true)
-#let shown = if picked.len() > 0 { picked } else { projects }
-
-// Итог проекта без фразы «Hackathon final, Nth place.»: место уже в строке события.
-#let result-text(p) = {
-  let r = p.at("result", default: none)
-  if r == none { return none }
-  let m = r.match(regex("^Hackathon final, \d+(st|nd|rd|th) place\.\s*"))
-  let rest = if m != none { r.slice(m.end) } else { r }
-  if rest.trim() != "" { rest.trim() }
-}
-
-#let project(p) = block(below: 1.05em, breakable: false, {
-  link(site + "projects/" + p.slug + "/", text(size: 10.4pt, weight: 600, fill: accent, p.title))
-  linebreak()
-  event-line(p)
-  v(-1pt)
-  block(above: 0.5em, below: 0.45em, p.summary)
-  let r = result-text(p)
-  if r != none { block(above: 0em, below: 0.45em)[*Result.* #r] }
-  stack-line(p)
-  if p.at("links", default: none) != none { h(0.6em); links-line(p) }
-})
-
-#let main = {
-  if shown.len() > 0 [
-    #block(above: 0pt, below: 0.75em, sticky: true, {
-      text(size: 12pt, weight: 700, fill: ink)[Projects]
-      v(-0.35em)
-      dots(thickness: 1.3pt, gap: 3.6pt)
-    })
-    #for p in shown { project(p) }
-  ]
-}
-
-#let side = {
-  set text(size: 8.8pt)
-  show heading.where(level: 1): set block(above: 1.4em)
-  {
-    show heading.where(level: 1): set block(above: 0pt)
-    education()
-  }
-  skills()
-  // Хакатоны с проектом уже есть слева; здесь — только остальные.
-  achievements-section(extra-only: true, title: "Other achievements")
-}
-
-#grid(
-  columns: (1fr, 5.6cm),
-  column-gutter: 0.75cm,
-  main,
-  side,
+#set page(margin: (x: 1.8cm, y: 1.65cm), footer: none)
+#set text(size: 10.3pt, fill: luma(15%))
+#set par(leading: 0.58em, spacing: 0.6em)
+#show heading.where(level: 1): it => block(
+  width: 100%, above: 15pt, below: 7pt, sticky: true,
+  stroke: (bottom: 0.5pt + luma(70%)), inset: (bottom: 3pt),
+  text(size: 12pt, weight: 600, it.body),
 )
 
-#v(1fr)
-#dots()
-#v(4pt)
-#align(center, contacts-line())
+#let photo = person.at("resume_photo", default: person.at("photo", default: none))
+#grid(
+  columns: if photo != none { (1fr, auto) } else { (1fr,) },
+  column-gutter: 12pt,
+  align: horizon,
+  {
+    text(size: 24pt, weight: 600, person.name)
+    v(3pt)
+    text(size: 12pt, person.at("resume_title", default: person.role))
+    v(6pt)
+    contacts-line()
+    linebreak()
+    text(size: 8.8pt, link(site, underline(site-short)))
+  },
+  ..if photo != none { (image("/" + photo, width: 58pt, height: 64pt, fit: "cover"),) },
+)
+
+#let picked = projects.filter(p => p.at("resume", default: false))
+#let selected = if picked.len() > 0 { picked } else { projects }
+
+#if data.education.len() > 0 [
+  = Education
+  #for e in data.education [
+    #strong(link(e.url, e.university)) #h(1fr) #e.period \
+    #e.program · #e.track \
+    #e.faculty · #e.course
+  ]
+]
+
+#if selected.len() > 0 [
+  = Selected projects
+  #for p in selected {
+    block(breakable: false, above: 0pt, below: 10pt, {
+      strong(link(site + "projects/" + p.slug + "/", p.title))
+      if p.at("event", default: none) != none { linebreak(); event-line(p) }
+      par(p.at("resume_summary", default: p.summary))
+      let stack = p.at("stack", default: ())
+      let links = p.at("links", default: ())
+      text(size: 8.7pt, fill: luma(28%), {
+        stack.join(", ")
+        if stack.len() > 0 and links.len() > 0 { h(7pt) }
+        links.map(l => link(full-url(l.url), underline(l.label))).join(h(7pt))
+      })
+    })
+  }
+]
+
+#if data.skills.len() > 0 [
+  = Technical skills
+  #for s in data.skills {
+    block(above: 0pt, below: 4pt, [#strong(s.group) #h(5pt) #s.items.join(", ")])
+  }
+]
+
+#let other = achievements.filter(a => not a.at("url", default: "").starts-with("/projects/"))
+#if other.len() > 0 [
+  = Additional activities
+  #for a in other {
+    let url = a.at("url", default: none)
+    block(below: 2pt, [
+      #a.date #h(6pt) #if url != none { link(full-url(url), a.title) } else { a.title }
+      #if a.at("result", default: none) != none [ · #a.result]
+    ])
+  }
+]

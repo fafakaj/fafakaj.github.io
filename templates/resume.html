@@ -2,7 +2,7 @@
 {% block title %}Resume — {{ person.name }}{% endblock %}
 {% block body %}
 <main class="container">
-  <h2 class="ctitle">Resume</h2>
+  <h1 class="ctitle">Resume</h1>
   <div class="docs">
     {% for d in docs %}
     <figure class="doc">
@@ -10,12 +10,9 @@
         {% if d.preview %}<img src="{{ root }}pdf/{{ d.preview }}" alt="" loading="lazy">{% else %}<span class="doc-blank">PDF</span>{% endif %}
       </a>
       <figcaption>
-        <span class="doc-title">{{ d.label }}</span>
+        <h2 class="doc-title">{{ d.label }}</h2>
         <span class="doc-note">{{ d.note }}</span>
-        <a href="{{ root }}pdf/{{ d.file }}" class="btn{% if loop.first %} btn-primary{% endif %}" download>
-          <svg class="bicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Download PDF
-        </a>
+        <a href="{{ root }}pdf/{{ d.file }}" class="doc-download" download aria-label="Download {{ d.label | lower }} PDF">Download PDF</a>
       </figcaption>
     </figure>
     {% endfor %}
