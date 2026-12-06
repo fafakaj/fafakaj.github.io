@@ -164,10 +164,10 @@
   } else { achievements }
   if shown.len() > 0 [
     #heading(title)
-    #grid(columns: (1fr,) * columns, column-gutter: 0.6cm, ..shown.map(a => {
+    #grid(columns: (1fr,) * columns, column-gutter: 0.6cm, row-gutter: 14pt, ..shown.map(a => {
       let url = a.at("url", default: none)
       let name = if url != none { link(full-url(url), text(fill: ink, a.title)) } else { a.title }
-      block(below: 0.7em, breakable: false, {
+      block(breakable: false, {
         text(weight: 600, fill: ink, name)
         if a.at("result", default: none) != none { h(0.4em); text(fill: accent, weight: 600, a.result) }
         linebreak()
