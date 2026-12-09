@@ -125,8 +125,8 @@ projects:
       en: A small business owner can see when cash will run short, compare loan terms and track an application through the bank.
       ru: "Владелец бизнеса видит, когда на счёте может не хватить денег, сравнивает условия кредита и следит за заявкой."
     resume_summary:
-      en: I worked on the AI assistant that clarified client requests and extracted information from loan documents. I tested and revised the interface and worked on the database.
-      ru: "Работал над ИИ-помощником, который уточнял запрос клиента и извлекал сведения из документов для заявки. Тестировал и дорабатывал интерфейс, работал с базой данных."
+      en: I worked on the loan assistant that extracted the amount and purpose from client messages and read bank statements. I tested the application flow and worked on the database.
+      ru: "Работал над ИИ-помощником для заявок. Он извлекал сумму и цель кредита из сообщений и разбирал выписки. Тестировал подачу заявки и работал с базой данных."
     stack: [React, TypeScript, .NET, PostgreSQL]
     links:
       - label: GitHub
@@ -184,8 +184,8 @@ projects:
       en: openJiuwen coding agent
       ru: "Агент openJiuwen для программирования"
     resume_summary:
-      en: The agent allocates a shared token budget across coding tasks. It runs Python solvers on known problems and checks model-generated edits against available tests.
-      ru: "Агент распределяет общий бюджет токенов между задачами. Знакомые задачи решает на Python, а предложенные моделью правки проверяет доступными тестами."
+      en: I compared token allocation strategies for the coding agent and fixed its retry logic to keep model calls within their token allowance.
+      ru: "Сравнивал стратегии распределения токенов между задачами агента. Исправил ограничение расхода токенов при повторных вызовах модели."
     stack: [Python, openJiuwen, Qwen, Docker]
     links:
       - private: true
@@ -302,8 +302,8 @@ projects:
       en: Travel itinerary planning
       ru: "Планировщик путешествий"
     resume_summary:
-      en: The prototype extracts dates, budget and group size from a travel request. It compares transport and accommodation options and checks transfer times before simulated checkout.
-      ru: "Прототип извлекает из запроса даты, бюджет и число туристов. Сравнивает варианты проезда и проживания, проверяет время пересадок перед имитацией оплаты."
+      en: I integrated Alice AI into the travel agent to extract dates, budget and group size. I tested extraction accuracy for each field on held-out requests.
+      ru: "Подключил Alice AI к агенту Островка для разбора дат, бюджета и числа туристов. Проверял точность по каждому полю на отложенных запросах."
     stack: [Python, FastAPI, React, Vite]
     links:
       - private: true
@@ -422,6 +422,9 @@ projects:
         A 2D and 3D web editor for a post office floor plan: equipment inventory,
         automatic checks and explainable layout recommendations.
       ru: "Веб-редактор плана отделения в 2D и 3D ведёт учёт оборудования, проверяет планировку и объясняет рекомендации."
+    resume_summary:
+      en: I added placement suggestions to the AI assistant. It compares up to three valid locations for equipment and shows how each move changes the layout score.
+      ru: "Добавил в ИИ-помощник подбор места для оборудования. Он сравнивает до трёх допустимых вариантов и показывает, как перенос изменит оценку плана."
     stack: [TypeScript, React, Konva, Three.js, Fastify, Zod, Vitest, Playwright, Docker]
     links:
       - label: GitHub
@@ -471,8 +474,8 @@ projects:
         purchase and explains each recommendation with the source of every fact.
       ru: "Сервис находит поставщиков, производителей и дистрибьюторов под закупку. В каждой рекомендации указывает источники сведений."
     resume_summary:
-      en: We combined keyword and semantic search with LightGBM ranking. On the validation set, the winning supplier appeared in the top 10 for 55.7% of lots.
-      ru: "Команда объединила поиск по словам и по смыслу, а кандидатов ранжировала с помощью LightGBM. На проверочной выборке победитель закупки попал в топ-10 в 55,7 % случаев."
+      en: With an AI coding agent, I joined procurement notices with line items and tuned supplier ranking criteria, including product match, price and reliability.
+      ru: "С помощью ИИ-агента объединил извещения о закупках с товарными позициями. Настроил веса критериев подбора поставщиков, включая соответствие товару, цену и надёжность."
     stack: [Python, FastAPI, DuckDB, LightGBM, BM25, sentence-transformers, PostgreSQL, React, Docker]
     links:
       - label: GitHub
