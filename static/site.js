@@ -20,10 +20,10 @@ for (const button of document.querySelectorAll("button[data-copy-email]")) {
       return;
     }
     button.classList.add("done");
-    button.setAttribute("aria-label", "Email address copied");
+    button.setAttribute("aria-label", button.dataset.copied);
     setTimeout(() => {
       button.classList.remove("done");
-      button.setAttribute("aria-label", "Copy email address");
+      button.setAttribute("aria-label", button.title);
     }, 2000);
   });
 }

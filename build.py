@@ -21,16 +21,16 @@ PDF = {"resume": "Lesnitsky_Resume.pdf", "portfolio": "Lesnitsky_Portfolio.pdf"}
 
 # Вкладки сверху на каждой странице.
 TABS = [
-    {"id": "home", "label": "Home", "href": ""},
-    {"id": "projects", "label": "Projects", "href": "projects/"},
-    {"id": "social", "label": "Social", "href": "social/"},
-    {"id": "resume", "label": "Resume", "href": "resume/"},
+    {"id": "home", "label": ("Home", "Главная"), "href": ""},
+    {"id": "projects", "label": ("Projects", "Проекты"), "href": "projects/"},
+    {"id": "social", "label": ("Social", "Контакты"), "href": "social/"},
+    {"id": "resume", "label": ("Resume", "Резюме"), "href": "resume/"},
 ]
 
 # Файлы на вкладке «резюме»: превью — первая страница PDF в PNG.
 DOCS = [
-    {"id": "resume", "label": "Resume", "note": "One page: projects, education, skills"},
-    {"id": "portfolio", "label": "Full portfolio", "note": "Every project as a case study"},
+    {"id": "resume", "label": ("Resume", "Резюме"), "note": ("Projects, education and skills", "Проекты, образование и навыки")},
+    {"id": "portfolio", "label": ("Full portfolio", "Полное портфолио"), "note": ("Every project as a case study", "Подробный разбор каждого проекта")},
 ]
 
 
@@ -56,7 +56,22 @@ def md(text: str) -> Markup:
     return Markup("\n".join(paras))
 
 
-def build_site(data: dict, out: Path) -> None:
+def localized(value, lang: str):
+    if isinstance(value, dict):
+        if value.keys() == {"en", "ru"}:
+            return value[lang]
+        return {key: localized(item, lang) for key, item in value.items()}
+    if isinstance(value, list):
+        return [localized(item, lang) for item in value]
+    return value
+
+
+def build_site(data: dict, out: Path, lang: str) -> None:
+    root = "/ru/" if lang == "ru" else "/"
+
+    def tr(en, ru):
+        return ru if lang == "ru" else en
+
     env = Environment(
         loader=FileSystemLoader(ROOT / "templates"),
         autoescape=True,
@@ -76,14 +91,18 @@ def build_site(data: dict, out: Path) -> None:
          "url": e.get("url"), "logo": e.get("logo")}
         for e in data.get("education") or [] if e.get("timeline_title")
     )]
+    today = dt.date.today()
+    months = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
     common = {
         **data,
         "timeline": timeline,
         "tabs": TABS,
         "docs": docs,
         "pdf": PDF,
-        "root": "/",
-        "updated": f"{dt.date.today():%B} {dt.date.today().day}, {dt.date.today().year}",
+        "root": root,
+        "lang": lang,
+        "tr": tr,
+        "updated": tr(f"{today:%B} {today.day}, {today.year}", f"{today.day} {months[today.month - 1]} {today.year}"),
     }
 
     def render(template: str, target: str, **extra) -> None:
@@ -101,11 +120,8 @@ def build_site(data: dict, out: Path) -> None:
     render("resume.html", "resume/index.html", tab="resume")
     render("404.html", "404.html", tab=None)
 
-    shutil.copytree(ROOT / "static", out / "static", dirs_exist_ok=True)
-    (out / ".nojekyll").write_text("")
 
-
-def build_pdf(data_path: Path, out: Path) -> None:
+def build_pdf(data_path: Path, out: Path, lang: str) -> None:
     (out / "pdf").mkdir(parents=True, exist_ok=True)
     data_rel = "/" + data_path.resolve().relative_to(ROOT).as_posix()
     for name, filename in PDF.items():
@@ -115,6 +131,7 @@ def build_pdf(data_path: Path, out: Path) -> None:
             "--font-path", str(ROOT / "pdf" / "fonts"),
             "--ignore-system-fonts",
             "--input", f"data={data_rel}",
+            "--input", f"lang={lang}",
             str(ROOT / "pdf" / f"{name}.typ"),
         ]
         subprocess.run([*base, str(out / "pdf" / filename)], check=True)
@@ -133,10 +150,14 @@ def main() -> None:
     data = load(args.data)
     if args.out.exists():
         shutil.rmtree(args.out)
-    # PDF собираются первыми: сайт показывает их превью, если они есть.
-    if not args.no_pdf:
-        build_pdf(args.data, args.out)
-    build_site(data, args.out)
+    for lang in ("en", "ru"):
+        out = args.out if lang == "en" else args.out / "ru"
+        content = localized(data, lang)
+        if not args.no_pdf:
+            build_pdf(args.data, out, lang)
+        build_site(content, out, lang)
+    shutil.copytree(ROOT / "static", args.out / "static", dirs_exist_ok=True)
+    (args.out / ".nojekyll").write_text("")
     print(f"Готово: {args.out}")
 
 

@@ -13,7 +13,16 @@
 #let line-col = dot-col
 #let link-col = accent
 
-#let data = yaml(sys.inputs.at("data", default: "/data/portfolio.yaml"))
+#let lang = sys.inputs.at("lang", default: "en")
+#let tr(en, ru) = if lang == "ru" { ru } else { en }
+#let localized(value) = {
+  if type(value) == dictionary {
+    if "en" in value and "ru" in value { value.at(lang) }
+    else { value.pairs().map(((key, item)) => (key, localized(item))).to-dict() }
+  } else if type(value) == array { value.map(localized) }
+  else { value }
+}
+#let data = localized(yaml(sys.inputs.at("data", default: "/data/portfolio.yaml")))
 #let person = data.person
 #let site = data.site_url
 #let site-short = site.trim("https://", at: start).trim("/", at: end)
@@ -25,7 +34,7 @@
 #let achievements = list-or-empty("achievements")
 
 // Ссылки сайта вида /projects/x/ в PDF ведут на полный адрес.
-#let full-url(url) = if url.starts-with("/") { site.trim("/", at: end) + url } else { url }
+#let full-url(url) = if url.starts-with("/") { site.trim("/", at: end) + tr("", "/ru") + url } else { url }
 
 // Точечная линия — главный графический мотив.
 #let dots(color: dot-col, thickness: 1.7pt, gap: 4.6pt) = line(
@@ -49,7 +58,7 @@
   )
   // Без переносов: при переносе Typst сопоставляет глиф дефиса с U+00AD,
   // и слова с дефисом («Веб-редактор») перестают находиться поиском и ATS.
-  set text(font: "Golos Text", size: 9.6pt, fill: body-col, lang: "en", hyphenate: false)
+  set text(font: "Golos Text", size: 9.6pt, fill: body-col, lang: lang, hyphenate: false)
   set par(leading: 0.62em, spacing: 0.85em)
   show strong: set text(weight: 600, fill: ink)
   show link: set text(fill: accent)
@@ -117,19 +126,19 @@
 )
 
 #let education() = [
-  = Education
+  = #tr("Education", "Образование")
   #for e in data.education {
     entry(e.period)[
       #text(weight: 600)[#link(e.url, text(fill: ink, e.university)), #e.course] \
       #e.faculty \
-      #text(size: 8.8pt, fill: muted, e.direction + "; " + e.program + " program; " + e.track + " track")
+      #text(size: 8.8pt, fill: muted, tr(e.direction + "; " + e.program + " program; " + e.track + " track", e.direction + ". Программа «" + e.program + "», трек «" + e.track + "»"))
     ]
   }
 ]
 
 // Навыки: группа подписью, технологии чипами.
 #let skills() = [
-  = Skills
+  = #tr("Skills", "Навыки")
   #for s in data.skills {
     block(below: 1em, breakable: false, {
       text(size: 8.4pt, weight: 600, fill: muted, s.group)
@@ -158,7 +167,7 @@
 
 // Достижения: название, результат кобальтом, дата и описание мелко.
 // extra-only: только достижения без страницы проекта.
-#let achievements-section(extra-only: false, title: "Hackathons and achievements", columns: 1) = {
+#let achievements-section(extra-only: false, title: tr("Hackathons and achievements", "Хакатоны и достижения"), columns: 1) = {
   let shown = if extra-only {
     achievements.filter(a => not a.at("url", default: "").starts-with("/projects/"))
   } else { achievements }

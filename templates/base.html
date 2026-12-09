@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,30 +8,34 @@
   <meta property="og:title" content="{{ self.title() }}">
   <meta property="og:description" content="{{ self.description() }}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ site_url }}{{ path }}">
+  <meta property="og:url" content="{{ site_url.rstrip("/") }}{{ root }}{{ path }}">
   {% if person.photo %}<meta property="og:image" content="{{ site_url }}{{ person.photo }}">{% endif %}
   <meta name="theme-color" content="#faf7f0">
-  <link rel="icon" href="{{ root }}static/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="{{ root }}static/logo.png" type="image/png" sizes="512x512">
-  <link rel="apple-touch-icon" href="{{ root }}static/apple-touch-icon.png">
+  <link rel="icon" href="/static/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/static/logo.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="{{ root }}static/style.css">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <header class="container topbar">
   <a href="{{ root }}" class="mininame"{% if tab == "home" %} aria-hidden="true" tabindex="-1"{% endif %}>{{ person.name }}</a>
-  <nav class="tabs" aria-label="Site sections">
+  <nav class="tabs" aria-label="{{ tr('Site sections', 'Разделы сайта') }}">
     {% for t in tabs %}
-    <a href="{{ root }}{{ t.href }}"{% if t.id == tab %} class="active"{% if path == t.href %} aria-current="page"{% endif %}{% endif %}>{{ t.label }}</a>
+    <a href="{{ root }}{{ t.href }}"{% if t.id == tab %} class="active"{% if path == t.href %} aria-current="page"{% endif %}{% endif %}>{{ tr(*t.label) }}</a>
     {% endfor %}
+  </nav>
+  <nav class="tabs languages" aria-label="{{ tr('Language', 'Язык') }}">
+    <a href="/{{ path }}" lang="en" hreflang="en" aria-label="English"{% if lang == 'en' %} class="active" aria-current="true"{% endif %}>EN</a>
+    <a href="/ru/{{ path }}" lang="ru" hreflang="ru" aria-label="Русский"{% if lang == 'ru' %} class="active" aria-current="true"{% endif %}>RU</a>
   </nav>
 </header>
 {% block body %}{% endblock %}
 <footer class="container" id="footer">
-  {{ person.full_name }}. Updated {{ updated }}.
+  {{ person.full_name }}. {{ tr("Updated", "Обновлено") }} {{ updated }}.
 </footer>
-<script src="{{ root }}static/site.js" defer></script>
+<script src="/static/site.js" defer></script>
 </body>
 </html>

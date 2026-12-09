@@ -2,7 +2,7 @@
 {% block body %}
 <main class="container">
   <section class="hero{% if not person.photo %} nophoto{% endif %}">
-    {% if person.photo %}<img src="{{ root }}{{ person.photo }}" class="ppic" alt="{{ person.name }}">{% endif %}
+    {% if person.photo %}<img src="/{{ person.photo }}" class="ppic" alt="{{ person.name }}">{% endif %}
     <div>
       <h1>{{ person.name }}</h1>
       <p class="role">{{ person.title }}</p>
@@ -11,7 +11,7 @@
 
   {% if skills %}
   <section aria-labelledby="s-title">
-    <h2 class="ctitle" id="s-title">Tech stack</h2>
+    <h2 class="ctitle" id="s-title">{{ tr("Tech stack", "Технологии") }}</h2>
     <dl class="skills">
       {% for s in skills %}
       <div class="skill">
@@ -25,14 +25,14 @@
 
   {% if timeline %}
   <section aria-labelledby="t-title">
-    <h2 class="ctitle" id="t-title">Timeline</h2>
+    <h2 class="ctitle" id="t-title">{{ tr("Timeline", "Хакатоны и учёба") }}</h2>
     <ol class="timeline">
       {% for t in timeline %}
       <li class="entry">
-        <div class="logo">{% if t.logo %}<img src="{{ root }}{{ t.logo }}" alt="" loading="lazy">{% else %}<span>{{ t.logo_text }}</span>{% endif %}</div>
+        <div class="logo">{% if t.logo %}<img src="/{{ t.logo }}" alt="" loading="lazy">{% else %}<span>{{ t.logo_text }}</span>{% endif %}</div>
         <div class="entry-body">
           <time>{{ t.date }}</time>
-          <h3>{% if t.url %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</h3>
+          <h3>{% if t.url %}<a href="{{ root ~ t.url[1:] if t.url.startswith('/') else t.url }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</h3>
           {% if t.result %}<span class="badge{% if t.final %} badge-final{% endif %}">{{ t.result }}</span>{% endif %}
           {% if t.description %}<p>{{ t.description }}</p>{% endif %}
         </div>

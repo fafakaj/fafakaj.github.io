@@ -1,27 +1,40 @@
 # Единый источник данных: из него собираются сайт (build.py) и оба PDF (pdf/*.typ).
 # Пустой список (projects: [] или achievements: []) скрывает раздел на сайте и в PDF.
-# Язык сайта и PDF — английский.
+# Текст с переводом хранится в полях en и ru. Общие значения записываются один раз.
 
 site_url: https://fafakaj.github.io/
 
 person:
-  name: Aleksandr Lesnitsky
-  full_name: Aleksandr Lesnitsky
-  role: 2nd-year student, AI Engineering track
+  name:
+    en: Aleksandr Lesnitsky
+    ru: "Александр Лесницкий"
+  full_name:
+    en: Aleksandr Lesnitsky
+    ru: "Александр Лесницкий"
+  role:
+    en: 2nd-year student, AI Engineering track
+    ru: "Студент 2-го курса, трек «Инженерия искусственного интеллекта»"
   # Подпись под именем на главной странице сайта.
-  title: ML/DS Engineer
+  title:
+    en: ML/DS Engineer
+    ru: "Инженер ML/DS"
   # Круглое фото в шапке: положите файл в static/img/ и укажите путь. Пусто — без фото.
   photo: static/img/aleksandr-alfa.webp
-  resume_title: Machine Learning and Data Science Engineer
-  about: >-
-    Second-year student at ITMO University, AI Engineering track.
-    I write Python and work with data and machine learning models.
-
+  resume_title:
+    en: Machine Learning and Data Science Engineer
+    ru: "Инженер машинного обучения и анализа данных"
+  about:
+    en: >-
+      Second-year student at ITMO University, AI Engineering track.
+      I write Python and work with data and machine learning models.
+    ru: "Учусь на втором курсе ИТМО на треке «Инженерия искусственного интеллекта». Пишу на Python, работаю с данными и моделями машинного обучения."
 contacts:
   - label: Telegram
     value: "@yvldxe"
     url: https://t.me/yvldxe
-  - label: Email
+  - label:
+      en: Email
+      ru: "Почта"
     value: amlesnitsky@gmail.com
     url: mailto:amlesnitsky@gmail.com
   - label: GitHub
@@ -30,30 +43,60 @@ contacts:
     pdf: false  # только на сайте, в PDF не показывать
 
 education:
-  - period: 2025 – present
-    university: ITMO University
+  - period:
+      en: 2025 – present
+      ru: "2025 — н. в."
+    university:
+      en: ITMO University
+      ru: "Университет ИТМО"
     url: https://itmo.ru
-    course: 2nd year
-    faculty: Faculty of Software Engineering and Computer Systems
-    direction: Software Engineering
-    program: Neurotechnology and Programming
-    track: Artificial Intelligence Engineering
+    course:
+      en: 2nd year
+      ru: "2-й курс"
+    faculty:
+      en: Faculty of Software Engineering and Computer Systems
+      ru: "Факультет программной инженерии и компьютерной техники"
+    direction:
+      en: Software Engineering
+      ru: "Программная инженерия"
+    program:
+      en: Neurotechnology and Programming
+      ru: "Нейротехнологии и программирование"
+    track:
+      en: Artificial Intelligence Engineering
+      ru: "Инженерия искусственного интеллекта"
     # Запись во временной шкале на главной (внизу шкалы).
-    timeline_date: Sep 2025
-    timeline_title: Started at ITMO University
-    timeline_text: Software Engineering, Neurotechnology and Programming program, AI Engineering track.
+    timeline_date:
+      en: Sep 2025
+      ru: "Сентябрь 2025"
+    timeline_title:
+      en: Started at ITMO University
+      ru: "Поступил в Университет ИТМО"
+    timeline_text:
+      en: Software Engineering, Neurotechnology and Programming program, AI Engineering track.
+      ru: "Направление «Программная инженерия», программа «Нейротехнологии и программирование», трек «Инженерия искусственного интеллекта»."
     logo: static/img/itmo-logo.png
 
 skills:
-  - group: Languages
+  - group:
+      en: Languages
+      ru: "Языки программирования"
     items: [Python, SQL, JavaScript]
-  - group: Data analysis
+  - group:
+      en: Data analysis
+      ru: "Анализ данных"
     items: [pandas, NumPy, Matplotlib, Seaborn, Jupyter, EDA]
-  - group: Machine learning
-    items: [scikit-learn, LightGBM, PyTorch, model validation and metrics]
-  - group: Backend and data
+  - group:
+      en: Machine learning
+      ru: "Машинное обучение"
+    items: [scikit-learn, LightGBM, PyTorch, {en: "model validation and metrics", ru: "валидация моделей и метрики"}]
+  - group:
+      en: Backend and data
+      ru: "Бэкенд и данные"
     items: [FastAPI, REST API, PostgreSQL]
-  - group: Tools
+  - group:
+      en: Tools
+      ru: "Инструменты"
     items: [Git, Docker, Linux, pytest]
 
 # Проект. Поля:
@@ -68,296 +111,540 @@ skills:
 #   resume     — true: проект попадает в короткое резюме
 projects:
   - slug: alfa-vovremya
-    title: Alfa Vovremya — small business lending
+    title:
+      en: Alfa Vovremya — small business lending
+      ru: "Альфа Вовремя — кредиты для малого бизнеса"
     year: 2026
-    kind: Hackathon
-    event: Alfa Future Hackathon, November 28–29, 2026, 1st place
-    summary: A small business owner can see when cash will run short, compare loan terms and track an application through the bank.
-    resume_summary: Contributed to the credit scorecard for small business loan applications. The team tested it on later cohorts of synthetic applications and evaluated the method on historical US small business loans.
+    kind:
+      en: Hackathon
+      ru: "Хакатон"
+    event:
+      en: Alfa Future Hackathon, November 28–29, 2026, 1st place
+      ru: "Хакатон «Альфа-Будущее», 28–29 ноября 2026 года, 1-е место"
+    summary:
+      en: A small business owner can see when cash will run short, compare loan terms and track an application through the bank.
+      ru: "Владелец бизнеса видит, когда на счёте может не хватить денег, сравнивает условия кредита и следит за заявкой."
+    resume_summary:
+      en: Contributed to the credit scorecard for small business loan applications. The team tested it on later cohorts of synthetic applications and evaluated the method on historical US small business loans.
+      ru: "Участвовал в разработке скоринговой карты для кредитных заявок малого бизнеса. Команда проверила её на синтетических заявках за более поздний период и оценила метод на исторических данных по кредитам малому бизнесу в США."
     stack: [React, TypeScript, .NET, PostgreSQL]
     links:
       - label: GitHub
         url: https://github.com/fafakaj/alpha_hack
-    task: >-
-      A business can run short of cash before its customers pay. We wanted the owner to see when that might happen, compare borrowing options and follow a loan application from the first estimate to the bank's decision. A loan agent also needed a way to prepare the paperwork while leaving the owner in control of what went to the bank.
-    solution: |-
-      We built three workspaces around one application. The agent requests access and prepares a draft. The owner can send it back for corrections or confirm it. The bank sees which version the owner approved, who submitted it and how the application reached its current stage.
+    task:
+      en: >-
+        A business can run short of cash before its customers pay. We wanted the owner to see when that might happen, compare borrowing options and follow a loan application from the first estimate to the bank's decision. A loan agent also needed a way to prepare the paperwork while leaving the owner in control of what went to the bank.
+      ru: "У бизнеса могут закончиться деньги до того, как заплатят клиенты. Мы хотели заранее показать владельцу возможный кассовый разрыв, дать ему сравнить условия кредита и проследить за заявкой до решения банка. Кредитный агент готовит документы, а владелец решает, что отправить в банк."
+    solution:
+      en: |-
+        We built three workspaces around one application. The agent requests access and prepares a draft. The owner can send it back for corrections or confirm it. The bank sees which version the owner approved, who submitted it and how the application reached its current stage.
 
-      I worked on the machine learning behind the credit decision. Our scorecard groups borrower characteristics into risk bands and combines them with logistic regression to estimate the probability of default. The lending rules then check whether the business can cover its payments. We keep those rules separate so the bank can change a threshold without retraining the scorecard.
+        I worked on the machine learning behind the credit decision. Our scorecard groups borrower characteristics into risk bands and combines them with logistic regression to estimate the probability of default. The lending rules then check whether the business can cover its payments. We keep those rules separate so the bank can change a threshold without retraining the scorecard.
 
-      We tested the scorecard on synthetic applications from a later period than the training data and checked the same method on historical US small business loans. In the demo, a café owner can also see a projected cash shortfall and explore an overdraft before submitting a request.
-    result: Our team, Moya Dikaya Kassandra, won 1st place in the small business lending track.
+        We tested the scorecard on synthetic applications from a later period than the training data and checked the same method on historical US small business loans. In the demo, a café owner can also see a projected cash shortfall and explore an overdraft before submitting a request.
+      ru: |-
+        Мы сделали три рабочих кабинета для одной заявки. Агент запрашивает доступ и готовит черновик. Владелец возвращает его на доработку или подтверждает. Банк видит, какую версию одобрил владелец, кто её отправил и как менялся статус заявки.
+
+        Я работал над ML-частью кредитного решения. Скоринговая карта группирует признаки заёмщика по уровню риска. Логистическая регрессия по этим признакам оценивает вероятность дефолта. Отдельные кредитные правила проверяют, сможет ли бизнес вносить платежи. Банк может менять пороги без переобучения модели.
+
+        Мы проверили карту на синтетических заявках за период после обучения, а сам метод — на исторических данных по кредитам малому бизнесу в США. В демоверсии владелец кафе видит прогноз кассового разрыва и может оценить условия овердрафта перед подачей заявки.
+    result:
+      en: Our team, Moya Dikaya Kassandra, won 1st place in the small business lending track.
+      ru: "Наша команда «Моя дикая Кассандра» заняла 1-е место в треке кредитования малого бизнеса."
     thumb: static/img/alfa-team-thumb.jpg
-    gallery_title: Team and prototype
+    gallery_title:
+      en: Team and prototype
+      ru: "Команда и прототип"
     images:
       - src: static/img/alfa-team.jpg
-        caption: Our team at the Alfa Future awards ceremony with the first-place prize for the small business track.
+        caption:
+          en: Our team at the Alfa Future awards ceremony with the first-place prize for the small business track.
+          ru: "Наша команда с наградой за 1-е место в треке малого бизнеса на хакатоне «Альфа-Будущее»."
       - src: static/img/alfa-dashboard.jpg
-        caption: The business owner's dashboard in the lending prototype.
+        caption:
+          en: The business owner's dashboard in the lending prototype.
+          ru: "Кабинет владельца бизнеса в прототипе кредитного сервиса."
     resume: true
 
   - slug: openjiuwen
-    title: A coding agent with a fixed token budget
+    title:
+      en: A coding agent with a fixed token budget
+      ru: "Агент для программирования с ограниченным бюджетом токенов"
     year: 2026
-    kind: Hackathon
-    event: openJiuwen Challenge, ITMO, November 2026, 2nd place in Saint Petersburg
-    summary: Our agent solves familiar tasks in Python and reserves its model calls for problems that need them.
-    resume_name: openJiuwen coding agent
-    resume_summary: The agent allocates a shared token budget across coding tasks. It runs Python solvers on known problems and checks model-generated edits against available tests.
+    kind:
+      en: Hackathon
+      ru: "Хакатон"
+    event:
+      en: openJiuwen Challenge, ITMO, November 2026, 2nd place in Saint Petersburg
+      ru: "openJiuwen Challenge, ИТМО, ноябрь 2026 года, 2-е место в Санкт-Петербурге"
+    summary:
+      en: Our agent solves familiar tasks in Python and reserves its model calls for problems that need them.
+      ru: "Агент решает знакомые задачи на Python и обращается к модели там, где она нужна."
+    resume_name:
+      en: openJiuwen coding agent
+      ru: "Агент openJiuwen для программирования"
+    resume_summary:
+      en: The agent allocates a shared token budget across coding tasks. It runs Python solvers on known problems and checks model-generated edits against available tests.
+      ru: "Агент распределяет общий бюджет токенов между задачами. Знакомые задачи решает на Python, а предложенные моделью правки проверяет доступными тестами."
     stack: [Python, openJiuwen, Qwen, Docker]
     links:
-      - label: GitHub (private)
+      - private: true
+        label:
+          en: GitHub (private)
+          ru: "GitHub (закрытый репозиторий)"
         url: https://github.com/IR630/openjiuwen_hack
-      - label: Challenge
+      - label:
+          en: Challenge
+          ru: "Страница соревнования"
         url: https://techarena2026.ru/open-jiuwen-challenge
-      - label: Team results
+      - label:
+          en: Team results
+          ru: "Результаты команды"
         url: https://t.me/nedovostorg/19
-    task: >-
-      The agent had 50 minutes and one token budget for the whole batch. A second attempt at a hard problem could use up the tokens needed for several easier ones. We needed a way to decide when to call the model and when to stop.
-    solution: |-
-      We ran Python solvers first on tasks with a known structure. Those answers cost no model tokens. For the remaining tasks, the agent reserved part of the shared budget before each call and prioritised attempts by expected points per token.
+    task:
+      en: >-
+        The agent had 50 minutes and one token budget for the whole batch. A second attempt at a hard problem could use up the tokens needed for several easier ones. We needed a way to decide when to call the model and when to stop.
+      ru: "На все задачи агенту дали 50 минут и общий запас токенов. Повторная попытка решить сложную задачу могла израсходовать запас для нескольких простых. Нужно было решить, когда вызывать модель и когда остановиться."
+    solution:
+      en: |-
+        We ran Python solvers first on tasks with a known structure. Those answers cost no model tokens. For the remaining tasks, the agent reserved part of the shared budget before each call and prioritised attempts by expected points per token.
 
-      For a coding task the model could inspect files and propose an edit. The agent ran the available tests and rolled back edits that failed its checks. It saved completed answers immediately, then spent the remaining budget on retries.
-    result: Our team took 2nd place in the Saint Petersburg competition.
+        For a coding task the model could inspect files and propose an edit. The agent ran the available tests and rolled back edits that failed its checks. It saved completed answers immediately, then spent the remaining budget on retries.
+      ru: |-
+        Сначала мы запускали готовые решения на Python для задач со знакомой структурой. На это не уходили токены модели. Для остальных задач агент резервировал часть бюджета перед каждым вызовом и выбирал попытки по ожидаемому числу баллов на токен.
+
+        В задачах на программирование модель могла читать файлы и предлагать правки. Агент запускал доступные тесты и откатывал изменения, которые не прошли проверку. Готовые ответы сохранял сразу, а оставшиеся токены тратил на повторные попытки.
+    result:
+      en: Our team took 2nd place in the Saint Petersburg competition.
+      ru: "Наша команда заняла 2-е место в Санкт-Петербурге."
     thumb: static/img/openjiuwen-results-thumb.jpg
-    gallery_title: Challenge results
+    gallery_title:
+      en: Challenge results
+      ru: "Результаты соревнования"
     images:
       - src: static/img/openjiuwen-results.jpg
-        caption: The Saint Petersburg results slide, shared by nedovost.org.
+        caption:
+          en: The Saint Petersburg results slide, shared by nedovost.org.
+          ru: "Слайд с результатами в Санкт-Петербурге, опубликованный командой nedovost.org."
     resume: true
 
   - slug: tilion
-    title: Tilion — lunar landing site navigator
+    title:
+      en: Tilion — lunar landing site navigator
+      ru: "Tilion — навигатор по местам посадки на Луне"
     year: 2026
-    kind: Hackathon
-    event: NASA Space Apps Challenge, November 14–15, 2026, participant
-    summary: Tilion compares sunlight and Earth visibility at potential landing sites near the Moon's south pole.
-    resume_summary: The navigator combines NASA elevation data with SPICE calculations to compare daylight and Earth visibility across candidate landing sites near the lunar south pole.
+    kind:
+      en: Hackathon
+      ru: "Хакатон"
+    event:
+      en: NASA Space Apps Challenge, November 14–15, 2026, participant
+      ru: "NASA Space Apps Challenge, 14–15 ноября 2026 года, участник"
+    summary:
+      en: Tilion compares sunlight and Earth visibility at potential landing sites near the Moon's south pole.
+      ru: "Tilion сравнивает освещённость и видимость Земли на возможных площадках у южного полюса Луны."
+    resume_summary:
+      en: The navigator combines NASA elevation data with SPICE calculations to compare daylight and Earth visibility across candidate landing sites near the lunar south pole.
+      ru: "Навигатор объединяет данные NASA о рельефе и расчёты SPICE. Для возможных площадок у южного полюса Луны он сравнивает периоды освещения и прямой видимости Земли."
     stack: [Python, SPICE, React, Three.js, MapLibre]
     links:
       - label: GitHub
         url: https://github.com/M1hairu/nasa_hackathon
-      - label: Live navigator
+      - label:
+          en: Live navigator
+          ru: "Открыть навигатор"
         url: https://tilion.nedovost.org
-    task: >-
-      Near the Moon's south pole, a ridge can block sunlight or the line of sight to Earth. If a launch slips, a mission planner needs to know whether the original landing site still offers enough daylight and when communication is possible.
-    solution: |-
-      We used NASA's LOLA elevation data to reconstruct the horizon around each candidate site. For a selected date, we used SPICE to calculate where the Sun and Earth would appear in the sky. Comparing their elevations with the local horizon gives the daylight and Earth-visibility windows.
+    task:
+      en: >-
+        Near the Moon's south pole, a ridge can block sunlight or the line of sight to Earth. If a launch slips, a mission planner needs to know whether the original landing site still offers enough daylight and when communication is possible.
+      ru: "У южного полюса Луны горный хребет может заслонять Солнце или Землю. При переносе запуска нужно понять, хватит ли света на выбранной площадке и когда будет доступна связь."
+    solution:
+      en: |-
+        We used NASA's LOLA elevation data to reconstruct the horizon around each candidate site. For a selected date, we used SPICE to calculate where the Sun and Earth would appear in the sky. Comparing their elevations with the local horizon gives the daylight and Earth-visibility windows.
 
-      We put the map, horizon profile and time controls in one view. Moving the landing date updates the time until sunset and lets the planner compare alternative sites without repeating the calculations by hand.
-    result: We submitted a working navigator to the Lunar Landing Site Navigator challenge.
+        We put the map, horizon profile and time controls in one view. Moving the landing date updates the time until sunset and lets the planner compare alternative sites without repeating the calculations by hand.
+      ru: |-
+        По данным лунного альтиметра NASA LOLA мы восстановили линию горизонта для каждой площадки. С помощью SPICE рассчитали положение Солнца и Земли на выбранную дату. Сравнение их высоты с местным горизонтом даёт интервалы освещения и видимости Земли.
+
+        Мы объединили карту, профиль горизонта и выбор времени на одном экране. При смене даты посадки навигатор пересчитывает время до заката, и планировщик может сразу сравнить площадки.
+    result:
+      en: We submitted a working navigator to the Lunar Landing Site Navigator challenge.
+      ru: "Мы представили работающий навигатор в треке Lunar Landing Site Navigator."
     thumb: static/img/tilion-thumb.jpg
-    gallery_title: Navigator and certificate
+    gallery_title:
+      en: Navigator and certificate
+      ru: "Навигатор и сертификат"
     images:
       - src: static/img/tilion.jpg
-        caption: Tilion compares alternative landing sites and dates in the mission planner.
+        caption:
+          en: Tilion compares alternative landing sites and dates in the mission planner.
+          ru: "Сравнение площадок и дат посадки в Tilion."
       - src: static/img/spaceapps-certificate.jpg
-        caption: My Galactic Problem Solver participation certificate for NASA Space Apps 2026.
+        caption:
+          en: My Galactic Problem Solver participation certificate for NASA Space Apps 2026.
+          ru: "Мой сертификат участника NASA Space Apps 2026 — Galactic Problem Solver."
     resume: true
 
   - slug: ostrovok
-    title: A trip from one message
+    title:
+      en: A trip from one message
+      ru: "Путешествие по одному сообщению"
     year: 2026
-    kind: Hackathon
-    event: Ostrovok O! Hackathon, October 23–30, 2026, participant
-    summary: A travel agent turns a request such as “a warm beach in November” into a trip with transport, a hotel and transfers.
-    resume_name: Travel itinerary planning
-    resume_summary: The prototype extracts dates, budget and group size from a travel request. It compares transport and accommodation options and checks transfer times before simulated checkout.
+    kind:
+      en: Hackathon
+      ru: "Хакатон"
+    event:
+      en: Ostrovok O! Hackathon, October 23–30, 2026, participant
+      ru: "О! Хакатон от Островка, 23–30 октября 2026 года, участник"
+    summary:
+      en: A travel agent turns a request such as “a warm beach in November” into a trip with transport, a hotel and transfers.
+      ru: "По запросу вроде «хочу на тёплый пляж в ноябре» агент подбирает транспорт, отель и трансферы."
+    resume_name:
+      en: Travel itinerary planning
+      ru: "Планировщик путешествий"
+    resume_summary:
+      en: The prototype extracts dates, budget and group size from a travel request. It compares transport and accommodation options and checks transfer times before simulated checkout.
+      ru: "Прототип извлекает из запроса даты, бюджет и число туристов. Сравнивает варианты проезда и проживания, проверяет время пересадок перед имитацией оплаты."
     stack: [Python, FastAPI, React, Vite]
     links:
-      - label: GitHub (private)
+      - private: true
+        label:
+          en: GitHub (private)
+          ru: "GitHub (закрытый репозиторий)"
         url: https://github.com/ostrovok-hackathon-2026/moia-dikaia-kassandra
-      - label: Demo video
+      - label:
+          en: Demo video
+          ru: "Демонстрация"
         url: https://drive.google.com/file/d/1WkE3do7kPpjfONxmi6YgDGl1mxVatSTx/view
-    task: >-
-      A family might ask for a warm beach in November and give one budget for the whole trip. The challenge was to turn that message into an itinerary where the dates, prices and transfers fit together, even after the family changes its plans.
-    solution: |-
-      We used a language model to extract dates, budget, party size and preferences into a structured trip request. A rule-based parser handles common requests when the model is unavailable. Python then compares options from the demo catalogue and calculates prices from the selected transport, hotel and transfers.
+    task:
+      en: >-
+        A family might ask for a warm beach in November and give one budget for the whole trip. The challenge was to turn that message into an itinerary where the dates, prices and transfers fit together, even after the family changes its plans.
+      ru: "Семья может попросить подобрать тёплый пляж в ноябре и назвать общий бюджет. Требовалось составить маршрут с подходящими датами, ценами и пересадками, а затем пересчитать его при смене планов."
+    solution:
+      en: |-
+        We used a language model to extract dates, budget, party size and preferences into a structured trip request. A rule-based parser handles common requests when the model is unavailable. Python then compares options from the demo catalogue and calculates prices from the selected transport, hotel and transfers.
 
-      The web app shows destinations side by side, then lets the traveller inspect the itinerary, revise the request and check connections before checkout. We used synthetic travel data and simulated payment so the entire booking flow could be tried in the demo.
-    result: We entered the One Request track with a working prototype that uses synthetic travel data.
+        The web app shows destinations side by side, then lets the traveller inspect the itinerary, revise the request and check connections before checkout. We used synthetic travel data and simulated payment so the entire booking flow could be tried in the demo.
+      ru: |-
+        Языковая модель извлекает из сообщения даты, бюджет, число туристов и предпочтения. Если модель недоступна, распространённые запросы разбираются по правилам. Код на Python сравнивает варианты из демонстрационного каталога и считает стоимость транспорта, отеля и трансферов.
+
+        В веб-приложении турист сравнивает направления, изучает маршрут, уточняет запрос и проверяет пересадки перед оплатой. Синтетические данные и имитация платежа позволяют пройти весь путь бронирования в демоверсии.
+    result:
+      en: We entered the One Request track with a working prototype that uses synthetic travel data.
+      ru: "Мы представили работающий прототип на синтетических данных в треке One Request."
     thumb: static/img/ostrovok-planner-thumb.jpg
-    gallery_title: Prototype and event
+    gallery_title:
+      en: Prototype and event
+      ru: "Прототип и хакатон"
     images:
       - src: static/img/ostrovok-planner.jpg
-        caption: Destination suggestions in our travel planning prototype.
+        caption:
+          en: Destination suggestions in our travel planning prototype.
+          ru: "Варианты направлений в прототипе планировщика путешествий."
       - src: static/img/ostrovok-event.jpg
-        caption: Ostrovok Tech's results announcement for the online hackathon.
+        caption:
+          en: Ostrovok Tech's results announcement for the online hackathon.
+          ru: "Объявление Ostrovok Tech об итогах онлайн-хакатона."
     resume: true
 
   - slug: valaroma
-    title: Valaróma — browser karaoke
+    title:
+      en: Valaróma — browser karaoke
+      ru: "Valaróma — караоке в браузере"
     year: 2026
-    kind: Hackathon
-    event: Vremya IT Hackathon at SUAI, October 17–18, 2026, 1st place
-    summary: A karaoke game scores pitch and rhythm separately and shows the singer where a note went wrong.
-    resume_summary: The application compares recorded vocals with a reference melody. It scores pitch and timing separately and identifies the syllables where errors occurred.
+    kind:
+      en: Hackathon
+      ru: "Хакатон"
+    event:
+      en: Vremya IT Hackathon at SUAI, October 17–18, 2026, 1st place
+      ru: "Хакатон «Время IT» в ГУАП, 17–18 октября 2026 года, 1-е место"
+    summary:
+      en: A karaoke game scores pitch and rhythm separately and shows the singer where a note went wrong.
+      ru: "Игра отдельно оценивает мелодию и ритм и показывает, на какой ноте певец ошибся."
+    resume_summary:
+      en: The application compares recorded vocals with a reference melody. It scores pitch and timing separately and identifies the syllables where errors occurred.
+      ru: "Приложение сравнивает запись голоса с эталонной мелодией. Отдельно оценивает высоту нот и ритм, отмечает слоги с ошибками."
     stack: [TypeScript, React, Web Audio, FastAPI, PostgreSQL]
     links:
       - label: GitHub
         url: https://github.com/Ivana-banana/Valaroma
-      - label: Play Valaróma
+      - label:
+          en: Play Valaróma
+          ru: "Играть в Valaróma"
         url: https://valaroma.nedovost.org
-      - label: Team case study
+      - label:
+          en: Team case study
+          ru: "Рассказ команды о проекте"
         url: https://nedovost.org/projects/valaroma
-    task: >-
-      A singer can hit the right note a beat late, or sing on time in the wrong key. One overall karaoke score hides that difference. We wanted a player to hear a phrase, sing it and know exactly what to practise on the next attempt.
-    solution: |-
-      The browser plays a reference phrase and records the player through the microphone. We compare the pitch of the sung notes with the reference melody, then check when each note starts against the expected rhythm. The player gets a separate score for each.
+    task:
+      en: >-
+        A singer can hit the right note a beat late, or sing on time in the wrong key. One overall karaoke score hides that difference. We wanted a player to hear a phrase, sing it and know exactly what to practise on the next attempt.
+      ru: "Певец может взять верную ноту с опозданием или вовремя спеть её на другой высоте. Общая оценка скрывает разницу. Мы хотели, чтобы игрок услышал фразу, спел её и понял, что потренировать в следующей попытке."
+    solution:
+      en: |-
+        The browser plays a reference phrase and records the player through the microphone. We compare the pitch of the sung notes with the reference melody, then check when each note starts against the expected rhythm. The player gets a separate score for each.
 
-      On the results screen we plot the performance against the reference and tie timing errors to individual syllables. To test the scoring, we used synthetic recordings with known errors, such as a late entrance or a phrase shifted up in pitch.
-    result: With nedovost.org, I won 1st place at SUAI's Vremya IT Hackathon.
+        On the results screen we plot the performance against the reference and tie timing errors to individual syllables. To test the scoring, we used synthetic recordings with known errors, such as a late entrance or a phrase shifted up in pitch.
+      ru: |-
+        Браузер проигрывает эталонную фразу и записывает голос через микрофон. Мы сравниваем высоту спетых нот с мелодией и проверяем, совпадает ли начало каждой ноты с ритмом. Игрок получает две отдельные оценки.
+
+        На экране результатов мы накладываем исполнение на эталон и отмечаем слоги, на которых сбился ритм. Для проверки брали синтетические записи с известными ошибками, например с поздним вступлением или со сдвигом мелодии вверх.
+    result:
+      en: With nedovost.org, I won 1st place at SUAI's Vremya IT Hackathon.
+      ru: "Вместе с командой nedovost.org я занял 1-е место на хакатоне «Время IT» в ГУАП."
     thumb: static/img/valaroma-result-thumb.jpg
-    gallery_title: Game and hackathon final
+    gallery_title:
+      en: Game and hackathon final
+      ru: "Игра и финал хакатона"
     images:
       - src: static/img/valaroma-result.jpg
-        caption: Valaróma scores melody and rhythm separately and plots the sung notes against the reference.
+        caption:
+          en: Valaróma scores melody and rhythm separately and plots the sung notes against the reference.
+          ru: "Оценки за мелодию и ритм и график спетых нот в сравнении с эталоном."
       - src: static/img/guap-final.jpg
-        caption: Participants at the end of the SUAI hackathon on October 18. Photo by Denis Kuznetsov, SUAI.
+        caption:
+          en: Participants at the end of the SUAI hackathon on October 18. Photo by Denis Kuznetsov, SUAI.
+          ru: "Участники в конце хакатона в ГУАП 18 октября. Фото Дениса Кузнецова, ГУАП."
     resume: true
 
   - slug: post-digital-twin
-    title: Digital twin of a Russian Post office
+    title:
+      en: Digital twin of a Russian Post office
+      ru: "Цифровой двойник отделения Почты России"
     year: 2026
-    kind: Hackathon
-    event: Pochtatech Hackathon, September 17 – October 8, 2026, final, 5th place
-    summary: >-
-      A 2D and 3D web editor for a post office floor plan: equipment inventory,
-      automatic checks and explainable layout recommendations.
+    kind:
+      en: Hackathon
+      ru: "Хакатон"
+    event:
+      en: Pochtatech Hackathon, September 17 – October 8, 2026, final, 5th place
+      ru: "Хакатон «Почтатех», 17 сентября — 8 октября 2026 года, финал, 5-е место"
+    summary:
+      en: >-
+        A 2D and 3D web editor for a post office floor plan: equipment inventory,
+        automatic checks and explainable layout recommendations.
+      ru: "Веб-редактор плана отделения в 2D и 3D ведёт учёт оборудования, проверяет планировку и объясняет рекомендации."
     stack: [TypeScript, React, Konva, Three.js, Fastify, Zod, Vitest, Playwright, Docker]
     links:
       - label: GitHub
         url: https://github.com/Chichetin/tsifrovoy-dvoynik-otdeleniya-pochty-rossii
-    task: >-
-      Build a digital twin of a post office: a floor plan with zones and
-      equipment that supports an inventory check, finds violations
-      and gives recommendations on the layout.
-    solution: |-
-      We made the floor plan the shared model for the 2D editor, the 3D view and the equipment inventory. Moving a partition or an item changes that model, so the checks and the equipment list use the same layout the operator sees. Users can extend the equipment catalogue and save a plan to reopen later.
+    task:
+      en: >-
+        Build a digital twin of a post office: a floor plan with zones and
+        equipment that supports an inventory check, finds violations
+        and gives recommendations on the layout.
+      ru: "Построить цифровой двойник отделения с зонами и оборудованием, чтобы проводить инвентаризацию, находить нарушения и предлагать изменения планировки."
+    solution:
+      en: |-
+        We made the floor plan the shared model for the 2D editor, the 3D view and the equipment inventory. Moving a partition or an item changes that model, so the checks and the equipment list use the same layout the operator sees. Users can extend the equipment catalogue and save a plan to reopen later.
 
-      The geometry code calculates areas and checks the layout. Qwen or DeepSeek can explain a finding in plain language. The rule checks also run on their own. Our demo includes the original and revised plans so a reviewer can repeat the change and see its effect.
-    result: >-
-      Hackathon final, 5th place. The service runs in Yandex Cloud, and the
-      check scenario is covered by Playwright browser tests.
+        The geometry code calculates areas and checks the layout. Qwen or DeepSeek can explain a finding in plain language. The rule checks also run on their own. Our demo includes the original and revised plans so a reviewer can repeat the change and see its effect.
+      ru: |-
+        У 2D-редактора, 3D-вида и перечня оборудования общая модель плана. Если перенести перегородку или оборудование, проверки и инвентарный список сразу используют новую планировку. Пользователь может пополнять каталог оборудования и сохранять планы для дальнейшей работы.
+
+        Геометрический модуль рассчитывает площади и проверяет план. Qwen или DeepSeek могут объяснить найденное нарушение простыми словами. Проверки по правилам работают и без модели. В демоверсии есть исходный и исправленный планы, чтобы воспроизвести изменение и увидеть результат.
+    result:
+      en: >-
+        Hackathon final, 5th place. The service runs in Yandex Cloud, and the
+        check scenario is covered by Playwright browser tests.
+      ru: "5-е место в финале. Сервис работает в Yandex Cloud. Сценарий проверки покрыт браузерными тестами Playwright."
     thumb: static/img/pochta-thumb.jpg
     images:
       - src: static/img/pochta.jpg
-        caption: Demo office plan with zones, equipment and inventory
+        caption:
+          en: Demo office plan with zones, equipment and inventory
+          ru: "Демонстрационный план отделения с зонами, оборудованием и инвентарным списком."
     resume: false
 
   - slug: rlt-suppliers
-    title: Supplier matching for public procurement
+    title:
+      en: Supplier matching for public procurement
+      ru: "Подбор поставщиков для госзакупок"
     year: 2026
-    kind: Hackathon
-    event: RLT.Hack (Roseltorg), October 1–2, 2026, final, 5th place
-    summary: >-
-      The service finds suppliers, manufacturers and distributors for a customer's
-      purchase and explains each recommendation with the source of every fact.
+    kind:
+      en: Hackathon
+      ru: "Хакатон"
+    event:
+      en: RLT.Hack (Roseltorg), October 1–2, 2026, final, 5th place
+      ru: "РЛТ.Хак (Росэлторг), 1–2 октября 2026 года, финал, 5-е место"
+    summary:
+      en: >-
+        The service finds suppliers, manufacturers and distributors for a customer's
+        purchase and explains each recommendation with the source of every fact.
+      ru: "Сервис находит поставщиков, производителей и дистрибьюторов под закупку. В каждой рекомендации указывает источники сведений."
     stack: [Python, FastAPI, DuckDB, LightGBM, BM25, sentence-transformers, PostgreSQL, React, Docker]
     links:
       - label: GitHub
         url: https://github.com/Chichetin/rlt-hackathonchik
-    task: >-
-      For the Saint Petersburg public procurement system and its e-shop, find
-      suppliers for a customer's need: both companies with public procurement
-      experience and new companies from open sources.
-    solution: |-
-      We searched past procurement lots in two ways. BM25 finds matching terms in the buyer's request, while embeddings find similar descriptions that use different words. LightGBM ranks the resulting candidates.
+    task:
+      en: >-
+        For the Saint Petersburg public procurement system and its e-shop, find
+        suppliers for a customer's need: both companies with public procurement
+        experience and new companies from open sources.
+      ru: "Для системы госзакупок Санкт-Петербурга и её электронного магазина найти поставщиков под запрос заказчика. Поиск должен учитывать компании с опытом госзакупок и новые компании из открытых источников."
+    solution:
+      en: |-
+        We searched past procurement lots in two ways. BM25 finds matching terms in the buyer's request, while embeddings find similar descriptions that use different words. LightGBM ranks the resulting candidates.
 
-      The buyer sees experienced suppliers separately from companies discovered through open sources. Each company card links the recommendation to dated evidence from sources such as the SME and industrial product registries. A buyer can inspect why a firm matched before adding it to a shortlist.
-    result: >-
-      Hackathon final, 5th place. On 604,452 lots from 2024–2025, the lot winner
-      is in the top 10 results in 55.7% of cases (dev set).
+        The buyer sees experienced suppliers separately from companies discovered through open sources. Each company card links the recommendation to dated evidence from sources such as the SME and industrial product registries. A buyer can inspect why a firm matched before adding it to a shortlist.
+      ru: |-
+        Мы искали похожие закупки двумя способами. BM25 находит совпадения по словам запроса, эмбеддинги — близкие по смыслу описания с другими формулировками. LightGBM ранжирует кандидатов.
+
+        Заказчик видит отдельно опытных поставщиков и компании из открытых источников. В карточке компании есть ссылки на подтверждающие сведения с датами, в том числе из реестров МСП и промышленной продукции. Перед выбором заказчик может проверить, почему поставщик попал в выдачу.
+    result:
+      en: >-
+        Hackathon final, 5th place. On 604,452 lots from 2024–2025, the lot winner
+        is in the top 10 results in 55.7% of cases (dev set).
+      ru: "5-е место в финале. На данных по 604 452 лотам за 2024–2025 годы победитель закупки попал в первую десятку в 55,7 % случаев на валидационной выборке."
     thumb: static/img/rlt-thumb.jpg
     images:
       - src: static/img/rlt.jpg
-        caption: Supplier card with role, procurement history and product match
+        caption:
+          en: Supplier card with role, procurement history and product match
+          ru: "Карточка поставщика с ролью компании, историей закупок и соответствием товару."
     resume: false
 
   - slug: floodvalue
-    title: FloodValue — flood maps from radar imagery
+    title:
+      en: FloodValue — flood maps from radar imagery
+      ru: "FloodValue — карты наводнений по радиолокационным снимкам"
     year: 2026
-    kind: Hackathon
-    event: Cosmohackathon 2026, September 25–27, final, 3rd place
-    summary: >-
-      A model builds a probabilistic water map from Sentinel-1 radar images,
-      estimates expected damage to assets and plans extra imaging within a budget.
+    kind:
+      en: Hackathon
+      ru: "Хакатон"
+    event:
+      en: Cosmohackathon 2026, September 25–27, final, 3rd place
+      ru: "Космохакатон 2026, 25–27 сентября, финал, 3-е место"
+    summary:
+      en: >-
+        A model builds a probabilistic water map from Sentinel-1 radar images,
+        estimates expected damage to assets and plans extra imaging within a budget.
+      ru: "По снимкам Sentinel-1 модель строит карту вероятности затопления, оценивает ожидаемый ущерб объектам и подбирает дополнительную съёмку с учётом бюджета."
     stack: [Python, PyTorch, U-Net, scikit-learn, rasterio, FastAPI, React, MapLibre]
     links:
       - label: GitHub
         url: https://github.com/Chichetin/kosmo-moskva_umstvenno_ustalye_34
-    task: >-
-      Help an infrastructure operator during a flood: find where the water is,
-      estimate the expected damage to assets and choose which extra satellite
-      images to order with a limited budget.
-    solution: |-
-      We trained five compact U-Net models on Sentinel-1 radar imagery from Sen1Floods11 and combined their water predictions. We calibrated the probabilities on validation data using Platt scaling. This gave us both a flood mask and a map of where the prediction was uncertain.
+    task:
+      en: >-
+        Help an infrastructure operator during a flood: find where the water is,
+        estimate the expected damage to assets and choose which extra satellite
+        images to order with a limited budget.
+      ru: "Помочь оператору инфраструктуры во время наводнения определить границы затопления, оценить ожидаемый ущерб и выбрать спутниковые снимки при ограниченном бюджете."
+    solution:
+      en: |-
+        We trained five compact U-Net models on Sentinel-1 radar imagery from Sen1Floods11 and combined their water predictions. We calibrated the probabilities on validation data using Platt scaling. This gave us both a flood mask and a map of where the prediction was uncertain.
 
-      We used the water probabilities to estimate expected damage for ten assets. In the map, an operator can inspect an asset, compare three ways of spending the imaging budget and see which areas each strategy would cover.
-    result: >-
-      Hackathon final, 3rd place. On a held-out test set, the model reaches
-      IoU 0.725 against 0.677 for a threshold baseline.
+        We used the water probabilities to estimate expected damage for ten assets. In the map, an operator can inspect an asset, compare three ways of spending the imaging budget and see which areas each strategy would cover.
+      ru: |-
+        Мы обучили пять компактных моделей U-Net на снимках Sentinel-1 из набора Sen1Floods11 и объединили их прогнозы. Вероятности откалибровали на валидационных данных методом Платта. Получили маску затопления и карту неопределённости прогноза.
+
+        По вероятностям затопления мы оценили ожидаемый ущерб для десяти объектов. На карте оператор может выбрать объект, сравнить три варианта расходования бюджета на съёмку и увидеть, какие территории охватывает каждый из них.
+    result:
+      en: >-
+        Hackathon final, 3rd place. On a held-out test set, the model reaches
+        IoU 0.725 against 0.677 for a threshold baseline.
+      ru: "3-е место в финале. На отложенной тестовой выборке IoU составила 0,725 у модели и 0,677 у базового порогового метода."
     thumb: static/img/kosmo-thumb.jpg
     images:
       - src: static/img/kosmo.jpg
-        caption: Interface with observations on the world map
+        caption:
+          en: Interface with observations on the world map
+          ru: "Карта наблюдений в интерфейсе FloodValue."
     resume: false
 
   - slug: neftekod
-    title: Recommendations for a hydrotreating unit operator
+    title:
+      en: Recommendations for a hydrotreating unit operator
+      ru: "Рекомендации оператору установки гидроочистки"
     year: 2026
-    kind: Hackathon
-    event: Neftekod 2.0, September 8–22, 2026
-    summary: >-
-      A multi-agent system uses unit data to forecast diesel fuel quality and gives
-      the operator a verified recommendation or a reasoned refusal.
+    kind:
+      en: Hackathon
+      ru: "Хакатон"
+    event:
+      en: Neftekod 2.0, September 8–22, 2026
+      ru: "Нефтекод 2.0, 8–22 сентября 2026 года"
+    summary:
+      en: >-
+        A multi-agent system uses unit data to forecast diesel fuel quality and gives
+        the operator a verified recommendation or a reasoned refusal.
+      ru: "По данным установки система из нескольких агентов прогнозирует качество дизельного топлива. Оператор получает проверенную рекомендацию или объяснение, почему данных для неё недостаточно."
     stack: [Python, pandas, NumPy, pytest]
     links:
       - label: GitHub
         url: https://github.com/Ivana-banana/Neftekod-2.0
-    task: >-
-      Use unit telemetry and lab analyses to estimate the quality of commercial
-      diesel fuel (sulfur, T95, cetane number, density) and suggest a safe
-      control action to the operator.
-    solution: |-
-      We reconstructed what the operator could have known at a given moment from telemetry and lab results. One Python module forecasts fuel quality and another checks the reliability of the readings. We tested the sulfur forecast against later observations in historical data.
+    task:
+      en: >-
+        Use unit telemetry and lab analyses to estimate the quality of commercial
+        diesel fuel (sulfur, T95, cetane number, density) and suggest a safe
+        control action to the operator.
+      ru: "По телеметрии и лабораторным анализам оценить содержание серы, T95, цетановое число и плотность товарного дизельного топлива и предложить оператору безопасную корректировку режима."
+    solution:
+      en: |-
+        We reconstructed what the operator could have known at a given moment from telemetry and lab results. One Python module forecasts fuel quality and another checks the reliability of the readings. We tested the sulfur forecast against later observations in historical data.
 
-      A third module compares possible adjustments. A fourth rechecks the proposal against the operating limits before producing the operator's recommendation card. In our stale-data scenario it explains why it cannot recommend a change. With sufficiently recent measurements it can propose a specific blend adjustment.
-    result: >-
-      The recommendation comes as a card with the seven blocks from the brief and as
-      JSON. Runs are deterministic, and the project has 346 tests.
+        A third module compares possible adjustments. A fourth rechecks the proposal against the operating limits before producing the operator's recommendation card. In our stale-data scenario it explains why it cannot recommend a change. With sufficiently recent measurements it can propose a specific blend adjustment.
+      ru: |-
+        По исторической телеметрии и лабораторным анализам мы восстановили, какие данные были доступны оператору в момент решения. Один модуль на Python прогнозирует качество топлива, другой проверяет надёжность показаний. Прогноз содержания серы мы сверили с более поздними измерениями.
+
+        Третий модуль сравнивает возможные корректировки. Четвёртый проверяет предложение по эксплуатационным ограничениям и составляет карточку для оператора. При устаревших показаниях система объясняет, почему нельзя предложить изменение. При достаточно свежих может предложить конкретную корректировку состава смеси.
+    result:
+      en: >-
+        The recommendation comes as a card with the seven blocks from the brief and as
+        JSON. Runs are deterministic, and the project has 346 tests.
+      ru: "Результат доступен в виде карточки из семи блоков по заданию и в формате JSON. Повторный запуск на тех же данных даёт тот же результат. В проекте 346 тестов."
     thumb: static/img/neftekod-cases-thumb.jpg
-    gallery_title: Scenario results
+    gallery_title:
+      en: Scenario results
+      ru: "Проверка сценариев"
     images:
       - src: static/img/neftekod-cases.jpg
-        caption: Results from four test runs. The system holds the current settings, rejects stale data or recommends a blend adjustment.
+        caption:
+          en: Results from four test runs. The system holds the current settings, rejects stale data or recommends a blend adjustment.
+          ru: "Четыре тестовых запуска. Система сохраняет текущие настройки, отклоняет устаревшие данные или предлагает скорректировать смесь."
     resume: false
 
   - slug: tender-hack
-    title: Marketplace price aggregator
+    title:
+      en: Marketplace price aggregator
+      ru: "Агрегатор цен на маркетплейсах"
     year: 2026
-    kind: Hackathon
-    event: Tender Hack, May 22–25, 2026
-    summary: >-
-      The service searches for product prices on Wildberries, Ozon, Yandex Market
-      and open sources in parallel and merges the results into one list.
+    kind:
+      en: Hackathon
+      ru: "Хакатон"
+    event:
+      en: Tender Hack, May 22–25, 2026
+      ru: "Tender Hack, 22–25 мая 2026 года"
+    summary:
+      en: >-
+        The service searches for product prices on Wildberries, Ozon, Yandex Market
+        and open sources in parallel and merges the results into one list.
+      ru: "Сервис параллельно ищет цены на Wildberries, Ozon, Яндекс Маркете и в открытых источниках и собирает предложения в один список."
     stack: [Python, FastAPI, Playwright, Redis, SearXNG, sentence-transformers, React, Docker]
     links:
       - label: GitHub
         url: https://github.com/IR630/tender_hack
-    task: >-
-      Quickly collect current product prices from several marketplaces
-      and open sources to justify a purchase price.
-    solution: |-
-      We built a single search form for the product and delivery region. FastAPI sends the query to Wildberries, Ozon and Yandex Market in parallel. SearXNG supplies a fourth set of offers from the wider web. Redis caches results for repeated requests.
+    task:
+      en: >-
+        Quickly collect current product prices from several marketplaces
+        and open sources to justify a purchase price.
+      ru: "Быстро собрать актуальные цены товара на нескольких площадках и в открытых источниках, чтобы обосновать закупочную цену."
+    solution:
+      en: |-
+        We built a single search form for the product and delivery region. FastAPI sends the query to Wildberries, Ozon and Yandex Market in parallel. SearXNG supplies a fourth set of offers from the wider web. Redis caches results for repeated requests.
 
-      We use rubert-tiny2 embeddings to match similar product descriptions. The React interface groups offers by source and updates as results arrive. It also shows the minimum, median and maximum prices so the buyer can inspect the spread before choosing a reference price.
-    result: >-
-      A working prototype with a React interface that runs in Docker.
+        We use rubert-tiny2 embeddings to match similar product descriptions. The React interface groups offers by source and updates as results arrive. It also shows the minimum, median and maximum prices so the buyer can inspect the spread before choosing a reference price.
+      ru: |-
+        Мы сделали общую форму поиска по товару и региону доставки. FastAPI параллельно отправляет запрос на Wildberries, Ozon и Яндекс Маркет. SearXNG добавляет предложения из других открытых источников. Redis кеширует результаты повторных запросов.
+
+        Эмбеддинги rubert-tiny2 помогают сопоставлять близкие описания товаров. Интерфейс на React группирует предложения по источникам и обновляет их по мере поступления. Покупатель видит минимум, медиану и максимум и может оценить разброс перед выбором ориентировочной цены.
+    result:
+      en: >-
+        A working prototype with a React interface that runs in Docker.
+      ru: "Работающий прототип с интерфейсом на React запускается в Docker."
     thumb: static/img/tender-search-thumb.jpg
     images:
       - src: static/img/tender-search.jpg
-        caption: Product search in the Tender Hack app with the delivery region set to Moscow.
+        caption:
+          en: Product search in the Tender Hack app with the delivery region set to Moscow.
+          ru: "Поиск товара в Tender Hack с доставкой в Москву."
     resume: false
 
 # Хакатоны и достижения: временная шкала на главной, сверху — самое новое.
@@ -365,80 +652,170 @@ projects:
 # final: true — результат выделяется цветом. logo — картинка в static/img/
 # (источники — static/img/SOURCES.txt); без logo рисуется плашка с текстом logo_text.
 achievements:
-  - date: Nov 2026
-    title: Alfa Future Hackathon
+  - date:
+      en: Nov 2026
+      ru: "Ноябрь 2026"
+    title:
+      en: Alfa Future Hackathon
+      ru: "Хакатон «Альфа-Будущее»"
     logo: static/img/hack-alfa.png
-    result: 1st place
+    result:
+      en: 1st place
+      ru: "1-е место"
     final: true
-    description: Alfa Vovremya, a lending dashboard for small businesses.
+    description:
+      en: Alfa Vovremya, a lending dashboard for small businesses.
+      ru: "Альфа Вовремя — кредитный кабинет для малого бизнеса."
     url: /projects/alfa-vovremya/
-  - date: Nov 2026
-    title: openJiuwen Challenge at ITMO
+  - date:
+      en: Nov 2026
+      ru: "Ноябрь 2026"
+    title:
+      en: openJiuwen Challenge at ITMO
+      ru: "openJiuwen Challenge в ИТМО"
     logo: static/img/hack-openjiuwen.png
-    result: 2nd place, Saint Petersburg
+    result:
+      en: 2nd place, Saint Petersburg
+      ru: "2-е место в Санкт-Петербурге"
     final: true
-    description: A coding agent that plans its model calls around a token budget.
+    description:
+      en: A coding agent that plans its model calls around a token budget.
+      ru: "Агент для программирования распределяет бюджет токенов между вызовами модели."
     url: /projects/openjiuwen/
-  - date: Nov 2026
+  - date:
+      en: Nov 2026
+      ru: "Ноябрь 2026"
     title: NASA Space Apps Challenge
     logo: static/img/hack-space-apps.png
-    result: Participant
-    description: Tilion, a navigator for lunar landing sites.
+    result:
+      en: Participant
+      ru: "Участник"
+    description:
+      en: Tilion, a navigator for lunar landing sites.
+      ru: "Tilion — навигатор по местам посадки на Луне."
     url: /projects/tilion/
-  - date: Oct 2026
-    title: Ostrovok O! Hackathon
+  - date:
+      en: Oct 2026
+      ru: "Октябрь 2026"
+    title:
+      en: Ostrovok O! Hackathon
+      ru: "О! Хакатон от Островка"
     logo: static/img/hack-ostrovok.png
-    result: Participant
-    description: A travel planning agent for the One Request track.
+    result:
+      en: Participant
+      ru: "Участник"
+    description:
+      en: A travel planning agent for the One Request track.
+      ru: "Агент для планирования путешествий в треке One Request."
     url: /projects/ostrovok/
-  - date: Oct 2026
-    title: Vremya IT Hackathon at SUAI
+  - date:
+      en: Oct 2026
+      ru: "Октябрь 2026"
+    title:
+      en: Vremya IT Hackathon at SUAI
+      ru: "Хакатон «Время IT» в ГУАП"
     logo: static/img/hack-vremya-it.png
-    result: 1st place
+    result:
+      en: 1st place
+      ru: "1-е место"
     final: true
-    description: Valaróma, a karaoke game that scores melody and rhythm.
+    description:
+      en: Valaróma, a karaoke game that scores melody and rhythm.
+      ru: "Valaróma — караоке, которое оценивает мелодию и ритм."
     url: /projects/valaroma/
-  - date: Oct 2026
-    title: Joined nedovost.org
+  - date:
+      en: Oct 2026
+      ru: "Октябрь 2026"
+    title:
+      en: Joined nedovost.org
+      ru: "Вступил в команду nedovost.org"
     logo: static/img/nedovost-mark.png
-    description: After the Pochtatech final, I joined nedovost.org. We built Valaróma together and later worked on Tilion for NASA Space Apps.
+    description:
+      en: After the Pochtatech final, I joined nedovost.org. We built Valaróma together and later worked on Tilion for NASA Space Apps.
+      ru: "После финала «Почтатеха» я присоединился к nedovost.org. Вместе мы сделали Valaróma, а затем Tilion для NASA Space Apps."
     url: https://nedovost.org
-  - date: Sep – Oct 2026
-    title: Pochtatech Hackathon
+  - date:
+      en: Sep – Oct 2026
+      ru: "Сентябрь — октябрь 2026"
+    title:
+      en: Pochtatech Hackathon
+      ru: "Хакатон «Почтатех»"
     logo: static/img/hack-pochtatech.png
-    result: Final, 5th place
+    result:
+      en: Final, 5th place
+      ru: "Финал, 5-е место"
     final: true
-    description: Digital twin of a Russian Post office.
+    description:
+      en: Digital twin of a Russian Post office.
+      ru: "Цифровой двойник отделения Почты России."
     url: /projects/post-digital-twin/
-  - date: Oct 2026
-    title: RLT.Hack (Roseltorg)
+  - date:
+      en: Oct 2026
+      ru: "Октябрь 2026"
+    title:
+      en: RLT.Hack (Roseltorg)
+      ru: "РЛТ.Хак (Росэлторг)"
     logo: static/img/hack-rlt.png
-    result: Final, 5th place
+    result:
+      en: Final, 5th place
+      ru: "Финал, 5-е место"
     final: true
-    description: Supplier matching for public procurement.
+    description:
+      en: Supplier matching for public procurement.
+      ru: "Подбор поставщиков для госзакупок."
     url: /projects/rlt-suppliers/
-  - date: Sep 2026
-    title: Cosmohackathon 2026
+  - date:
+      en: Sep 2026
+      ru: "Сентябрь 2026"
+    title:
+      en: Cosmohackathon 2026
+      ru: "Космохакатон 2026"
     logo: static/img/hack-cosmo.png
-    result: Final, 3rd place
+    result:
+      en: Final, 3rd place
+      ru: "Финал, 3-е место"
     final: true
-    description: FloodValue — flood maps from radar imagery.
+    description:
+      en: FloodValue — flood maps from radar imagery.
+      ru: "FloodValue — карты наводнений по радиолокационным снимкам."
     url: /projects/floodvalue/
-  - date: Sep 2026
-    title: Neftekod 2.0
+  - date:
+      en: Sep 2026
+      ru: "Сентябрь 2026"
+    title:
+      en: Neftekod 2.0
+      ru: "Нефтекод 2.0"
     logo: static/img/hack-neftekod.svg
-    result: Participant
-    description: Recommendations for a hydrotreating unit operator.
+    result:
+      en: Participant
+      ru: "Участник"
+    description:
+      en: Recommendations for a hydrotreating unit operator.
+      ru: "Рекомендации оператору установки гидроочистки."
     url: /projects/neftekod/
-  - date: May 2026
+  - date:
+      en: May 2026
+      ru: "Май 2026"
     title: Tender Hack
     logo: static/img/hack-tender.svg
-    result: Participant
-    description: Marketplace price aggregator.
+    result:
+      en: Participant
+      ru: "Участник"
+    description:
+      en: Marketplace price aggregator.
+      ru: "Агрегатор цен на маркетплейсах."
     url: /projects/tender-hack/
-  - date: Oct 2025
-    title: Internal Data Science hackathon
+  - date:
+      en: Oct 2025
+      ru: "Октябрь 2025"
+    title:
+      en: Internal Data Science hackathon
+      ru: "Внутренний хакатон по анализу данных"
     logo_text: DS
-    result: 3rd place
+    result:
+      en: 3rd place
+      ru: "3-е место"
     final: true
-    description: Exploratory data analysis (EDA).
+    description:
+      en: Exploratory data analysis (EDA).
+      ru: "Разведочный анализ данных (EDA)."

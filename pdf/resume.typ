@@ -1,7 +1,7 @@
 // Одностраничное резюме. У проектов с resume: true есть приоритет.
 #import "common.typ": *
 
-#show: setup.with(title: "Resume")
+#show: setup.with(title: tr("Resume", "Резюме"))
 #set page(margin: (x: 2cm, y: 1.8cm), footer: none)
 #set text(size: 11pt, fill: black)
 #set par(leading: 0.68em, spacing: 0.6em)
@@ -11,6 +11,8 @@
 )
 
 #text(size: 23pt, weight: 500, person.name)
+#h(1fr)
+#text(size: 9pt, link(site + tr("ru/", "") + "pdf/Lesnitsky_Resume.pdf", underline(tr("Русский", "English"))))
 #v(1pt)
 #person.at("resume_title", default: person.role)
 
@@ -18,7 +20,7 @@
 #let selected = if picked.len() > 0 { picked } else { projects }
 
 #if data.education.len() > 0 [
-  = Education
+  = #tr("Education", "Образование")
   #for e in data.education [
     #e.university, #e.period \
     #e.faculty \
@@ -27,7 +29,7 @@
 ]
 
 #if selected.len() > 0 [
-  = Selected projects
+  = #tr("Selected projects", "Избранные проекты")
   #for p in selected {
     block(breakable: false, above: 0pt, below: 20pt, {
       text(size: 11.5pt, p.at("resume_name", default: p.title))
@@ -43,7 +45,7 @@
 ]
 
 #if data.skills.len() > 0 [
-  = Technical skills
+  = #tr("Technical skills", "Технические навыки")
   #for s in data.skills {
     block(above: 0pt, below: 3pt, [#(s.group + ":") #s.items.join(", ")])
   }
@@ -51,4 +53,4 @@
 
 #v(10pt)
 #let project-list = full-url("/projects/")
-Full project descriptions: #link(project-list, underline(site-short + "/projects/"))
+#tr("Full project descriptions:", "Подробнее о проектах:") #link(project-list, underline(project-list.trim("https://", at: start)))

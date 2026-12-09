@@ -70,6 +70,13 @@ a:focus-visible, button:focus-visible {
   font-size: 15px;
   font-weight: 500;
 }
+.languages { margin-left: auto; }
+@media (max-width: 760px) {
+  .languages { margin-left: 0; }
+}
+@media (max-width: 400px) {
+  .topbar .tabs a { padding-inline: 8px; }
+}
 .tabs a:hover { background: var(--hover); text-decoration: none; }
 .tabs a.active { background: var(--ink); color: var(--bg); }
 

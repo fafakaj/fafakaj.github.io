@@ -4,7 +4,7 @@
 {% block body %}
 <main class="container">
   <article class="case">
-    <a href="{{ root }}projects/" class="btn btn-ghost back">← All projects</a>
+    <a href="{{ root }}projects/" class="btn btn-ghost back">← {{ tr("All projects", "Все проекты") }}</a>
     <h1>{{ p.title }}</h1>
     {% if p.event or p.year %}<p class="role">{{ p.event or p.year }}</p>{% endif %}
     <p class="lead">{{ p.summary }}</p>
@@ -13,8 +13,8 @@
     <div class="project-links">
       {% for l in p.links if l.url.startswith("https://github.com/") %}
       <a href="{{ l.url }}" class="btn btn-primary repo-link">
-        <img src="{{ root }}static/icons/github.svg" alt="" width="22" height="22">
-        {{ "View private repository on GitHub" if "(private)" in l.label else "View source on GitHub" }}
+        <img src="/static/icons/github.svg" alt="" width="22" height="22">
+        {% if l.private %}{{ tr("View private repository on GitHub", "Закрытый репозиторий на GitHub") }}{% else %}{{ tr("View source on GitHub", "Исходный код на GitHub") }}{% endif %}
       </a>
       {% endfor %}
       {% for l in p.links if not l.url.startswith("https://github.com/") %}
@@ -25,7 +25,7 @@
     </div>
     {% endif %}
 
-    {% for key, heading in [("task", "Task"), ("solution", "How we built it"), ("result", "Result")] %}
+    {% for key, heading in [("task", tr("Task", "Задача")), ("solution", tr("How we built it", "Решение")), ("result", tr("Result", "Результат"))] %}
     {% if p[key] %}
     <h2 class="ctitle">{{ heading }}</h2>
     {% for para in p[key].split("\n\n") %}<p>{{ para }}</p>{% endfor %}
@@ -33,10 +33,10 @@
     {% endfor %}
 
     {% if p.images %}
-    <h2 class="ctitle">{{ p.gallery_title or "Screenshots" }}</h2>
+    <h2 class="ctitle">{{ p.gallery_title or tr("Screenshots", "Скриншоты") }}</h2>
     {% for img in p.images %}
     <figure class="shot">
-      <img src="{{ root }}{{ img.src }}" alt="{{ img.caption or p.title }}" loading="lazy">
+      <img src="/{{ img.src }}" alt="{{ img.caption or p.title }}" loading="lazy">
       {% if img.caption %}<figcaption>{{ img.caption }}</figcaption>{% endif %}
     </figure>
     {% endfor %}

@@ -1,7 +1,7 @@
 // Полное портфолио: обзор + каждый проект кейсом (задача, решение, результат, скриншоты).
 #import "common.typ": *
 
-#show: setup.with(title: "Portfolio")
+#show: setup.with(title: tr("Portfolio", "Портфолио"))
 
 #header()
 #about()
@@ -17,10 +17,10 @@
 
 #if projects.len() > 0 {
   for (i, p) in projects.enumerate() {
-    if i == 0 { pagebreak(weak: true); [= Projects] } else { fade-rule() }
+    if i == 0 { pagebreak(weak: true); [= #tr("Projects", "Проекты")] } else { fade-rule() }
     block(breakable: false, width: 100%, {
       block(below: 0.7em, sticky: true, {
-        text(size: 17pt, weight: 700, link(site + "projects/" + p.slug + "/", text(fill: ink, p.title)))
+        text(size: 17pt, weight: 700, link(full-url("/projects/" + p.slug + "/"), text(fill: ink, p.title)))
         linebreak()
         event-line(p)
       })
@@ -28,7 +28,7 @@
       v(0.2em)
       stack-line(p)
       if p.at("links", default: none) != none { linebreak(); links-line(p) }
-      for (key, heading) in (("task", "Task"), ("solution", "How we built it"), ("result", "Result")) {
+      for (key, heading) in (("task", tr("Task", "Задача")), ("solution", tr("How we built it", "Решение")), ("result", tr("Result", "Результат"))) {
         let body = p.at(key, default: none)
         if body != none [
           == #heading
@@ -37,7 +37,7 @@
       }
       let images = p.at("images", default: none)
       if images != none and images.len() > 0 [
-        == #p.at("gallery_title", default: "Screenshots")
+        == #p.at("gallery_title", default: tr("Screenshots", "Скриншоты"))
         #for img in images {
           figure(
             if images.len() > 1 {
