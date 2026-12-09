@@ -81,7 +81,7 @@ skills:
   - group:
       en: Core skills
       ru: "Основной стек"
-    items: [Python, psql]
+    items: [Python, PostgreSQL]
   - group:
       en: Data Science
       ru: "Анализ данных"
