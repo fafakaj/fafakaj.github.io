@@ -93,7 +93,7 @@ skills:
   - group:
       en: Other
       ru: "Другое"
-    items: [C++, Java, JavaScript, React, CSS, Git, Docker, Linux]
+    items: [C++, Java, JavaScript, React, HTML, CSS, Git, Docker, Linux]
 
 # Проект. Поля:
 #   slug       — адрес страницы: /projects/<slug>/
