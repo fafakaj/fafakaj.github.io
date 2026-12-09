@@ -47,7 +47,10 @@
 #if data.skills.len() > 0 [
   = #tr("Technical skills", "Технические навыки")
   #for s in data.skills {
-    block(above: 0pt, below: 3pt, [#(s.group + ":") #s.items.join(", ")])
+    block(above: 0pt, below: 7pt, [
+      #set par(leading: 0.4em)
+      #text(weight: 500, s.group + ":") #s.items.join(", ")
+    ])
   }
 ]
 

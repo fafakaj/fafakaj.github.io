@@ -81,7 +81,7 @@ skills:
   - group:
       en: Core skills
       ru: "Основной стек"
-    items: [Python, SQL]
+    items: [Python, SQL, PostgreSQL]
   - group:
       en: Data Science
       ru: "Анализ данных"
@@ -90,10 +90,6 @@ skills:
       en: ML Engineering
       ru: "ML-инженерия"
     items: [LightGBM, PyTorch, FastAPI]
-  - group:
-      en: Data Engineering
-      ru: "Инженерия данных"
-    items: [SQL, PostgreSQL]
   - group:
       en: Other
       ru: "Другое"
