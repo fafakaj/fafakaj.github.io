@@ -21,8 +21,8 @@ person:
   # Круглое фото в шапке: положите файл в static/img/ и укажите путь. Пусто — без фото.
   photo: static/img/aleksandr-alfa.webp
   resume_title:
-    en: Machine Learning and Data Science Engineer
-    ru: "Инженер машинного обучения и анализа данных"
+    en: Internship in Machine Learning, Data Science or Data Engineering
+    ru: "Стажировка в ML, Data Science или Data Engineering"
   about:
     en: >-
       Second-year student at ITMO University, AI Engineering track.
@@ -79,25 +79,25 @@ education:
 
 skills:
   - group:
-      en: Languages
-      ru: "Языки программирования"
-    items: [Python, SQL, JavaScript]
+      en: Core skills
+      ru: "Основной стек"
+    items: [Python, SQL]
   - group:
-      en: Data analysis
+      en: Data Science
       ru: "Анализ данных"
-    items: [pandas, NumPy, Matplotlib, Seaborn, Jupyter, EDA]
+    items: [pandas, NumPy, EDA, scikit-learn, {en: "model validation and metrics", ru: "валидация моделей и метрики"}, Matplotlib, Seaborn]
   - group:
-      en: Machine learning
-      ru: "Машинное обучение"
-    items: [scikit-learn, LightGBM, PyTorch, {en: "model validation and metrics", ru: "валидация моделей и метрики"}]
+      en: ML Engineering
+      ru: "ML-инженерия"
+    items: [LightGBM, PyTorch, FastAPI]
   - group:
-      en: Backend and data
-      ru: "Бэкенд и данные"
-    items: [FastAPI, REST API, PostgreSQL]
+      en: Data Engineering
+      ru: "Инженерия данных"
+    items: [SQL, PostgreSQL]
   - group:
-      en: Tools
-      ru: "Инструменты"
-    items: [Git, Docker, Linux, pytest]
+      en: Other
+      ru: "Другое"
+    items: [C++, Java, JavaScript, React, CSS, Git, Docker, Linux]
 
 # Проект. Поля:
 #   slug       — адрес страницы: /projects/<slug>/
@@ -125,8 +125,8 @@ projects:
       en: A small business owner can see when cash will run short, compare loan terms and track an application through the bank.
       ru: "Владелец бизнеса видит, когда на счёте может не хватить денег, сравнивает условия кредита и следит за заявкой."
     resume_summary:
-      en: Contributed to the credit scorecard for small business loan applications. The team tested it on later cohorts of synthetic applications and evaluated the method on historical US small business loans.
-      ru: "Участвовал в разработке скоринговой карты для кредитных заявок малого бизнеса. Команда проверила её на синтетических заявках за более поздний период и оценила метод на исторических данных по кредитам малому бизнесу в США."
+      en: I worked on the AI assistant that clarified client requests and extracted information from loan documents. I tested and revised the interface and worked on the database.
+      ru: "Работал над ИИ-помощником, который уточнял запрос клиента и извлекал сведения из документов для заявки. Тестировал и дорабатывал интерфейс, работал с базой данных."
     stack: [React, TypeScript, .NET, PostgreSQL]
     links:
       - label: GitHub
@@ -139,13 +139,13 @@ projects:
       en: |-
         We built three workspaces around one application. The agent requests access and prepares a draft. The owner can send it back for corrections or confirm it. The bank sees which version the owner approved, who submitted it and how the application reached its current stage.
 
-        I worked on the machine learning behind the credit decision. Our scorecard groups borrower characteristics into risk bands and combines them with logistic regression to estimate the probability of default. The lending rules then check whether the business can cover its payments. We keep those rules separate so the bank can change a threshold without retraining the scorecard.
+        I worked on the AI assistant, the interface and the database. The bank made the lending decision. Our scorecard groups borrower characteristics into risk bands and combines them with logistic regression to estimate the probability of default. The lending rules then check whether the business can cover its payments. We keep those rules separate so the bank can change a threshold without retraining the scorecard.
 
         We tested the scorecard on synthetic applications from a later period than the training data and checked the same method on historical US small business loans. In the demo, a café owner can also see a projected cash shortfall and explore an overdraft before submitting a request.
       ru: |-
         Мы сделали три рабочих кабинета для одной заявки. Агент запрашивает доступ и готовит черновик. Владелец возвращает его на доработку или подтверждает. Банк видит, какую версию одобрил владелец, кто её отправил и как менялся статус заявки.
 
-        Я работал над ML-частью кредитного решения. Скоринговая карта группирует признаки заёмщика по уровню риска. Логистическая регрессия по этим признакам оценивает вероятность дефолта. Отдельные кредитные правила проверяют, сможет ли бизнес вносить платежи. Банк может менять пороги без переобучения модели.
+        Я работал над ИИ-помощником, интерфейсом и базой данных. Решение по заявке принимал банк. Скоринговая карта группирует признаки заёмщика по уровню риска. Логистическая регрессия по этим признакам оценивает вероятность дефолта. Отдельные кредитные правила проверяют, сможет ли бизнес вносить платежи. Банк может менять пороги без переобучения модели.
 
         Мы проверили карту на синтетических заявках за период после обучения, а сам метод — на исторических данных по кредитам малому бизнесу в США. В демоверсии владелец кафе видит прогноз кассового разрыва и может оценить условия овердрафта перед подачей заявки.
     result:
@@ -282,7 +282,7 @@ projects:
         caption:
           en: My Galactic Problem Solver participation certificate for NASA Space Apps 2026.
           ru: "Мой сертификат участника NASA Space Apps 2026 — Galactic Problem Solver."
-    resume: true
+    resume: false
 
   - slug: ostrovok
     title:
@@ -404,7 +404,7 @@ projects:
         caption:
           en: Participants at the end of the SUAI hackathon on October 18. Photo by Denis Kuznetsov, SUAI.
           ru: "Участники в конце хакатона в ГУАП 18 октября. Фото Дениса Кузнецова, ГУАП."
-    resume: true
+    resume: false
 
   - slug: post-digital-twin
     title:
@@ -452,7 +452,7 @@ projects:
         caption:
           en: Demo office plan with zones, equipment and inventory
           ru: "Демонстрационный план отделения с зонами, оборудованием и инвентарным списком."
-    resume: false
+    resume: true
 
   - slug: rlt-suppliers
     title:
@@ -470,6 +470,9 @@ projects:
         The service finds suppliers, manufacturers and distributors for a customer's
         purchase and explains each recommendation with the source of every fact.
       ru: "Сервис находит поставщиков, производителей и дистрибьюторов под закупку. В каждой рекомендации указывает источники сведений."
+    resume_summary:
+      en: We combined keyword and semantic search with LightGBM ranking. On the validation set, the winning supplier appeared in the top 10 for 55.7% of lots.
+      ru: "Команда объединила поиск по словам и по смыслу, а кандидатов ранжировала с помощью LightGBM. На проверочной выборке победитель закупки попал в топ-10 в 55,7 % случаев."
     stack: [Python, FastAPI, DuckDB, LightGBM, BM25, sentence-transformers, PostgreSQL, React, Docker]
     links:
       - label: GitHub
@@ -500,7 +503,7 @@ projects:
         caption:
           en: Supplier card with role, procurement history and product match
           ru: "Карточка поставщика с ролью компании, историей закупок и соответствием товару."
-    resume: false
+    resume: true
 
   - slug: floodvalue
     title:
